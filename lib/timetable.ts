@@ -1,6 +1,9 @@
-// Term 3, 2026 timetable for CUBE Tuition.
-// Fallback snapshot of the portal's website_timetable view (taken 15 Jul 2026);
-// the live page fetches fresh data and only uses this if the fetch fails.
+// Term 4, 2026 timetable for CUBE Tuition.
+// Fallback snapshot of the portal's class data (taken 1 Dec 2026), filtered the
+// same way the website_timetable view filters: group classes only, with a day
+// and both times, excluding inactive rows. The live page fetches fresh data and
+// only uses this if the fetch fails — which is currently always in production,
+// because the Supabase env vars are not set in Vercel.
 
 export type Subject = 'Maths' | 'English' | 'Science'
 export type Day = 'Mon' | 'Tue' | 'Wed' | 'Thu' | 'Fri' | 'Sat'
@@ -29,19 +32,19 @@ export type ClassEntry = {
 }
 
 export const term = {
-  name: 'Term 3',
+  name: 'Term 4',
   year: 2026,
   weeks: [
-    { week: 1,  dates: '20 Jul – 26 Jul' },
-    { week: 2,  dates: '27 Jul – 2 Aug' },
-    { week: 3,  dates: '3 Aug – 9 Aug' },
-    { week: 4,  dates: '10 Aug – 16 Aug' },
-    { week: 5,  dates: '17 Aug – 23 Aug' },
-    { week: 6,  dates: '24 Aug – 30 Aug' },
-    { week: 7,  dates: '31 Aug – 6 Sep' },
-    { week: 8,  dates: '7 Sep – 13 Sep' },
-    { week: 9,  dates: '14 Sep – 20 Sep' },
-    { week: 10, dates: '21 Sep – 27 Sep' },
+    { week:  1, dates: '13 Oct – 19 Oct' },
+    { week:  2, dates: '20 Oct – 26 Oct' },
+    { week:  3, dates: '27 Oct – 2 Nov' },
+    { week:  4, dates: '3 Nov – 9 Nov' },
+    { week:  5, dates: '10 Nov – 16 Nov' },
+    { week:  6, dates: '17 Nov – 23 Nov' },
+    { week:  7, dates: '24 Nov – 30 Nov' },
+    { week:  8, dates: '1 Dec – 7 Dec' },
+    { week:  9, dates: '8 Dec – 14 Dec' },
+    { week: 10, dates: '15 Dec – 20 Dec' },
   ],
 }
 
@@ -68,27 +71,23 @@ export function formatTime(min: number): string {
 const t = (h: number, m: number) => h * 60 + m
 
 export const classes: ClassEntry[] = [
-  // ── Mathematics ─────────────────────────────────────────────────────────
-  { id: 'c-613',             subject: 'Maths', subjectLabel: 'Maths',   yearLevel: 5,  title: 'Year 5 Maths',                 day: 'Sat', startMin: t(15, 0), endMin: t(16, 30), timeLabel: '3:00pm – 4:30pm', price: 600 },
-  { id: 'c-636',             subject: 'Maths', subjectLabel: 'Maths',   yearLevel: 6,  title: 'Year 6 Maths',                 day: 'Sat', startMin: t(15, 0), endMin: t(16, 30), timeLabel: '3:00pm – 4:30pm', price: 600 },
-  { id: 'c-624',             subject: 'Maths', subjectLabel: 'Maths',   yearLevel: 8,  title: 'Year 8 Maths',                 day: 'Mon', startMin: t(16, 30), endMin: t(18, 0), timeLabel: '4:30pm – 6:00pm', price: 600 },
-  { id: 'c-628',             subject: 'Maths', subjectLabel: 'Maths',   yearLevel: 9,  title: 'Year 9 Maths',                 day: 'Mon', startMin: t(16, 30), endMin: t(18, 0), timeLabel: '4:30pm – 6:00pm', price: 650 },
-  { id: 'c-637',             subject: 'Maths', subjectLabel: 'Maths',   yearLevel: 9,  title: 'Year 9 Maths',                 day: 'Fri', startMin: t(18, 0), endMin: t(19, 30), timeLabel: '6:00pm – 7:30pm', price: 650 },
-  { id: 'c-600',             subject: 'Maths', subjectLabel: 'Maths',   yearLevel: 10, title: 'Year 10 Maths',                day: 'Wed', startMin: t(18, 30), endMin: t(20, 0), timeLabel: '6:30pm – 8:00pm', price: 650 },
-  { id: 'c-607',             subject: 'Maths', subjectLabel: 'Maths',   yearLevel: 11, title: 'Year 11 Ext 1 Maths',     level: 'Ext 1',    day: 'Tue', startMin: t(18, 0), endMin: t(20, 0), timeLabel: '6:00pm – 8:00pm', price: 880 },
+  // ── Mathematics ──────────────────────────────────────────────────────────
+  { id: 'c-661', subject: 'Maths', subjectLabel: 'Maths', yearLevel: 5, title: 'Year 5 Maths', day: 'Sat', startMin: t(13, 0), endMin: t(14, 30), timeLabel: '1:00pm – 2:30pm', price: 600 },
+  { id: 'c-665', subject: 'Maths', subjectLabel: 'Maths', yearLevel: 6, title: 'Year 6 Maths', day: 'Sat', startMin: t(13, 0), endMin: t(14, 30), timeLabel: '1:00pm – 2:30pm', price: 600 },
+  { id: 'c-674', subject: 'Maths', subjectLabel: 'Maths', yearLevel: 8, title: 'Year 8 Maths', day: 'Thu', startMin: t(16, 30), endMin: t(18, 0), timeLabel: '4:30pm – 6:00pm', price: 600 },
+  { id: 'c-678', subject: 'Maths', subjectLabel: 'Maths', yearLevel: 9, title: 'Year 9 Maths', day: 'Mon', startMin: t(16, 30), endMin: t(18, 0), timeLabel: '4:30pm – 6:00pm', price: 650 },
+  { id: 'c-650', subject: 'Maths', subjectLabel: 'Maths', yearLevel: 10, title: 'Year 10 Maths', day: 'Wed', startMin: t(18, 30), endMin: t(20, 0), timeLabel: '6:30pm – 8:00pm', price: 650 },
+  { id: 'c-655', subject: 'Maths', subjectLabel: 'Maths', yearLevel: 12, title: 'Year 12 Adv Maths', level: 'Advanced', day: 'Tue', startMin: t(18, 0), endMin: t(20, 0), timeLabel: '6:00pm – 8:00pm', price: 900 },
 
-  // ── English ─────────────────────────────────────────────────────────────
-  { id: 'c-612',             subject: 'English', subjectLabel: 'English', yearLevel: 5,  title: 'Year 5 English',               day: 'Sat', startMin: t(13, 0), endMin: t(14, 30), timeLabel: '1:00pm – 2:30pm', price: 600 },
-  { id: 'c-615',             subject: 'English', subjectLabel: 'English', yearLevel: 6,  title: 'Year 6 English',               day: 'Wed', startMin: t(16, 0), endMin: t(17, 30), timeLabel: '4:00pm – 5:30pm', price: 600 },
-  { id: 'c-635',             subject: 'English', subjectLabel: 'English', yearLevel: 6,  title: 'Year 6 English',               day: 'Sat', startMin: t(13, 0), endMin: t(14, 30), timeLabel: '1:00pm – 2:30pm', price: 600 },
-  { id: 'c-614',             subject: 'English', subjectLabel: 'English', yearLevel: 6,  title: 'Year 6 English',               day: 'Sat', startMin: t(16, 15), endMin: t(17, 45), timeLabel: '4:15pm – 5:45pm', price: 600 },
-  { id: 'c-621',             subject: 'English', subjectLabel: 'English', yearLevel: 8,  title: 'Year 8 English',               day: 'Tue', startMin: t(17, 0), endMin: t(18, 30), timeLabel: '5:00pm – 6:30pm', price: 600 },
-  { id: 'c-626',             subject: 'English', subjectLabel: 'English', yearLevel: 9,  title: 'Year 9 English',               day: 'Sat', startMin: t(11, 0), endMin: t(12, 30), timeLabel: '11:00am – 12:30pm', price: 650 },
-  { id: 'c-599',             subject: 'English', subjectLabel: 'English', yearLevel: 10, title: 'Year 10 English',              day: 'Sat', startMin: t(10, 30), endMin: t(12, 0), timeLabel: '10:30am – 12:00pm', price: 650 },
-  { id: 'c-604',             subject: 'English', subjectLabel: 'English', yearLevel: 11, title: 'Year 11 EALD English',    level: 'EALD',     day: 'Sat', startMin: t(14, 30), endMin: t(15, 30), timeLabel: '2:30pm – 3:30pm' },
-
-  // ── Science / Chemistry ─────────────────────────────────────────────────
-  { id: 'c-602',             subject: 'Science', subjectLabel: 'Chemistry', yearLevel: 11, title: 'Year 11 Chemistry',            day: 'Wed', startMin: t(18, 0), endMin: t(20, 0), timeLabel: '6:00pm – 8:00pm', price: 880 },
+  // ── English ──────────────────────────────────────────────────────────────
+  { id: 'c-660', subject: 'English', subjectLabel: 'English', yearLevel: 5, title: 'Year 5 English', day: 'Sat', startMin: t(15, 0), endMin: t(16, 30), timeLabel: '3:00pm – 4:30pm', price: 600 },
+  { id: 'c-662', subject: 'English', subjectLabel: 'English', yearLevel: 6, title: 'Year 6 English', day: 'Sat', startMin: t(12, 30), endMin: t(14, 0), timeLabel: '12:30pm – 2:00pm', price: 600 },
+  { id: 'c-663', subject: 'English', subjectLabel: 'English', yearLevel: 6, title: 'Year 6 English', day: 'Sat', startMin: t(15, 0), endMin: t(16, 30), timeLabel: '3:00pm – 4:30pm', price: 600 },
+  { id: 'c-664', subject: 'English', subjectLabel: 'English', yearLevel: 6, title: 'Year 6 English', day: 'Wed', startMin: t(16, 0), endMin: t(17, 30), timeLabel: '4:00pm – 5:30pm', price: 600 },
+  { id: 'c-671', subject: 'English', subjectLabel: 'English', yearLevel: 8, title: 'Year 8 English', day: 'Tue', startMin: t(17, 0), endMin: t(18, 30), timeLabel: '5:00pm – 6:30pm', price: 600 },
+  { id: 'c-675', subject: 'English', subjectLabel: 'English', yearLevel: 9, title: 'Year 9 English', day: 'Sat', startMin: t(11, 0), endMin: t(12, 30), timeLabel: '11:00am – 12:30pm', price: 650 },
+  { id: 'c-648', subject: 'English', subjectLabel: 'English', yearLevel: 10, title: 'Year 10 English', day: 'Thu', startMin: t(18, 0), endMin: t(19, 30), timeLabel: '6:00pm – 7:30pm', price: 650 },
+  { id: 'c-649', subject: 'English', subjectLabel: 'English', yearLevel: 10, title: 'Year 10 English', day: 'Thu', startMin: t(19, 30), endMin: t(21, 0), timeLabel: '7:30pm – 9:00pm', price: 650 },
 ]
 
 /** Time range shown on the grid (11:00am – 8:00pm) */
