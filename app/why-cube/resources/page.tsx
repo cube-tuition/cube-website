@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import WhyCubeHero from '@/components/WhyCubeHero'
 import CtaBanner from '@/components/CtaBanner'
+import WorkbookPreview from '@/components/WorkbookPreview'
 
 export const metadata = {
   title: 'Workbooks, Quizzes & Practice Resources',
@@ -10,46 +11,6 @@ export const metadata = {
 }
 
 // ── Mockups ─────────────────────────────────────────────────────────────────
-
-function WorkbookMockup() {
-  const chapters = [
-    { num: '01', title: 'Quadratic Functions',        pages: 24 },
-    { num: '02', title: 'Polynomial Equations',       pages: 28 },
-    { num: '03', title: 'Trigonometric Identities',   pages: 32 },
-    { num: '04', title: 'Logarithms & Exponentials',  pages: 26 },
-    { num: '05', title: 'Calculus Foundations',       pages: 36 },
-  ]
-  return (
-    <div className="bg-white rounded-2xl border border-[#DEE7FF] p-6 shadow-sm w-full">
-      <div className="flex items-center justify-between mb-5">
-        <div>
-          <p className="text-[10px] tracking-[0.2em] uppercase text-[#325099] font-semibold mb-1">
-            Workbook · Year 11 Maths
-          </p>
-          <p className="text-base font-semibold text-[#364466]">Term 2, 2026</p>
-        </div>
-        <div className="bg-[#EEF2FF] rounded-xl px-3 py-1.5 text-center">
-          <p className="text-[9px] text-[#325099] font-semibold">Pages</p>
-          <p className="text-lg font-bold text-[#364466]">146</p>
-        </div>
-      </div>
-      <div className="space-y-2">
-        {chapters.map(c => (
-          <div
-            key={c.num}
-            className="flex items-center gap-3 bg-[#F8FAFF] rounded-xl px-4 py-3 border border-[#DEE7FF]"
-          >
-            <span className="text-[10px] tracking-wider uppercase text-[#325099]/70 font-bold tabular-nums w-6">
-              {c.num}
-            </span>
-            <p className="text-xs font-semibold text-[#364466] flex-1">{c.title}</p>
-            <p className="text-[10px] text-[#364466]/50 tabular-nums">{c.pages} pp.</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
 
 function AssessmentMockup() {
   const events = [
@@ -209,7 +170,7 @@ export default function ResourcesPage() {
               </ul>
             </div>
             <div className="md:pl-8">
-              <WorkbookMockup />
+              <WorkbookPreview />
             </div>
           </div>
 
