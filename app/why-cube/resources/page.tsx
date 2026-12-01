@@ -2,6 +2,7 @@ import Link from 'next/link'
 import WhyCubeHero from '@/components/WhyCubeHero'
 import CtaBanner from '@/components/CtaBanner'
 import WorkbookPreview from '@/components/WorkbookPreview'
+import QuestionBankExample from '@/components/QuestionBankExample'
 
 export const metadata = {
   title: 'Workbooks, Quizzes & Practice Resources',
@@ -46,48 +47,6 @@ function AssessmentMockup() {
             </span>
           </div>
         ))}
-      </div>
-    </div>
-  )
-}
-
-function SolutionsMockup() {
-  return (
-    <div className="bg-white rounded-2xl border border-[#DEE7FF] p-6 shadow-sm w-full">
-      <p className="text-[10px] tracking-[0.2em] uppercase text-[#325099] font-semibold mb-1">
-        Practice Question 17
-      </p>
-      <p className="text-sm font-semibold text-[#364466] mb-4 leading-snug">
-        Solve for x: 2x² − 7x + 3 = 0
-      </p>
-
-      <div className="bg-[#F8FAFF] rounded-xl border border-[#DEE7FF] p-4 mb-3">
-        <p className="text-[10px] tracking-[0.18em] uppercase text-[#325099]/70 font-semibold mb-3">
-          Worked solution
-        </p>
-        <div className="space-y-2 text-xs text-[#364466]">
-          <div className="flex items-start gap-2">
-            <span className="text-[#325099] font-bold tabular-nums">1.</span>
-            <span>Factor: (2x − 1)(x − 3) = 0</span>
-          </div>
-          <div className="flex items-start gap-2">
-            <span className="text-[#325099] font-bold tabular-nums">2.</span>
-            <span>Set each factor to zero</span>
-          </div>
-          <div className="flex items-start gap-2">
-            <span className="text-[#325099] font-bold tabular-nums">3.</span>
-            <span>Solve: x = ½ or x = 3</span>
-          </div>
-        </div>
-      </div>
-
-      <div className="bg-[#EEF2FF] rounded-xl p-3 border border-[#DEE7FF]">
-        <p className="text-[10px] tracking-[0.15em] uppercase text-[#325099] font-semibold mb-1">
-          Teacher tip
-        </p>
-        <p className="text-xs text-[#364466]/70 leading-relaxed">
-          Always check whether the discriminant gives real roots before factoring.
-        </p>
       </div>
     </div>
   )
@@ -249,7 +208,7 @@ export default function ResourcesPage() {
               </ul>
             </div>
             <div className="md:pl-8">
-              <SolutionsMockup />
+              <QuestionBankExample />
             </div>
           </div>
         </div>
