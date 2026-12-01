@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import CtaBanner from '@/components/CtaBanner'
 
@@ -52,15 +53,35 @@ const features = [
   },
 ]
 
-export const metadata = {
-  title: '2 Week Free Trial — CUBE Tuition',
+export const metadata: Metadata = {
+  title: '2-Week Free Trial — Chatswood Tutoring',
   description: 'Try CUBE Tuition free for 2 weeks. Maths, English and Science tutoring in Chatswood with small classes capped at 7 — no payment required if it’s not for you.',
+  alternates: { canonical: '/free-trial' },
 }
 
 export default function FreeTrialPage() {
   return (
     <main>
-
+      {/* ── Hero ── */}
+      <section className="bg-gradient-to-br from-[#F8FAFF] via-[#EEF4FF] to-[#BFD1FF] px-6 py-24 md:py-28 text-center">
+        <p
+          className="text-[10px] md:text-xs tracking-[0.35em] uppercase text-[#325099] font-semibold mb-4"
+          style={{ fontFamily: 'var(--font-outfit)' }}
+        >
+          Free Trial
+        </p>
+        <h1
+          className="text-4xl md:text-5xl font-bold tracking-tight text-[#062E63] mb-5 leading-tight"
+          style={{ fontFamily: 'var(--font-outfit)' }}
+        >
+          Try CUBE Tuition free for two weeks
+        </h1>
+        <p className="text-[#062E63]/65 text-sm md:text-base max-w-xl mx-auto leading-relaxed">
+          Two full lessons of Maths, English or Science in Chatswood — classes
+          capped at 7 students, workbooks included, and nothing to pay if it
+          isn&apos;t the right fit.
+        </p>
+      </section>
 
       {/* ── How it works ── */}
       <section className="bg-white px-6 py-24">

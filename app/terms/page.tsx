@@ -1,3 +1,12 @@
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Terms & Conditions',
+  description:
+    'The terms and conditions that apply to enrolment, fees and attendance at CUBE Tuition in Chatswood.',
+  alternates: { canonical: '/terms' },
+}
+
 export default function TermsPage() {
   return (
     <main className="max-w-3xl mx-auto px-6 py-24">

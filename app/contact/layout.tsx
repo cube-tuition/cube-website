@@ -1,7 +1,11 @@
-export const metadata = {
-  title: 'Contact — CUBE Tuition',
+import type { Metadata } from 'next'
+import { business, fullAddress } from '@/lib/site'
+
+export const metadata: Metadata = {
+  title: 'Contact — Tutoring in Chatswood',
   description:
-    'Get in touch with CUBE Tuition in Chatswood. Phone 0495 044 639, email admin@cubetuition.com.au, or visit Level 6, 2 Help Street, Chatswood NSW 2067.',
+    `Get in touch with CUBE Tuition in Chatswood. Phone ${business.phone}, email ${business.email}, or visit ${fullAddress}.`,
+  alternates: { canonical: '/contact' },
 }
 
 export default function ContactLayout({ children }: { children: React.ReactNode }) {

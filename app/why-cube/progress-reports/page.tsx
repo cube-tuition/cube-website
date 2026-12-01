@@ -3,9 +3,10 @@ import WhyCubeHero from '@/components/WhyCubeHero'
 import CtaBanner from '@/components/CtaBanner'
 
 export const metadata = {
-  title: 'Progress Reports & Analytics — CUBE Tuition',
+  title: 'Progress Reports & Analytics',
   description:
     'Detailed term reports, weekly quiz tracking and visual progress dashboards — every CUBE student and parent sees exactly where they stand and what to focus on next.',
+  alternates: { canonical: '/why-cube/progress-reports' },
 }
 
 // ── Mockups (moved from former homepage section) ───────────────────────────

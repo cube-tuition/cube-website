@@ -3,9 +3,10 @@ import WhyCubeHero from '@/components/WhyCubeHero'
 import CtaBanner from '@/components/CtaBanner'
 
 export const metadata = {
-  title: 'Small Classes — CUBE Tuition',
+  title: 'Small Classes Capped at 7 Students',
   description:
     'Every CUBE class is capped at 7 students — big enough for healthy peer discussion, small enough for the tutor to know exactly where every student is up to.',
+  alternates: { canonical: '/why-cube/small-classes' },
 }
 
 // ── Mockups ─────────────────────────────────────────────────────────────────

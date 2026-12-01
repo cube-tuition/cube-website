@@ -1,9 +1,11 @@
+import type { Metadata } from 'next'
 import YearCoursePage from '@/components/YearCoursePage'
 
-export const metadata = {
-  title: 'Year 7 Courses — CUBE Tuition',
+export const metadata: Metadata = {
+  title: 'Year 7 Maths & English Tutoring in Chatswood',
   description:
     'Year 7 Maths and English tutoring at CUBE Tuition in Chatswood. Small classes of 7, $600 per term. Workbooks, weekly quizzes, term exams and progress tracking included.',
+  alternates: { canonical: '/courses/year-7' },
 }
 
 export default function Year7Page() {

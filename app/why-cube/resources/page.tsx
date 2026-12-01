@@ -3,9 +3,10 @@ import WhyCubeHero from '@/components/WhyCubeHero'
 import CtaBanner from '@/components/CtaBanner'
 
 export const metadata = {
-  title: 'Extensive Resources — CUBE Tuition',
+  title: 'Workbooks, Quizzes & Practice Resources',
   description:
     'Custom in-house workbooks, weekly revision quizzes, mid-term and end-of-term exams, plus 300+ practice questions with worked solutions — all included in every CUBE course.',
+  alternates: { canonical: '/why-cube/resources' },
 }
 
 // ── Mockups ─────────────────────────────────────────────────────────────────
@@ -189,7 +190,7 @@ export default function ResourcesPage() {
               </h2>
               <p className="text-gray-500 text-sm leading-relaxed mb-6">
                 Every course has its own workbook, mapped chapter-by-chapter to the
-                syllabus. Students get a fresh copy at the start of each term —
+                syllabus. Students get a fresh copy at the start of each lesson —
                 structured for every lesson, with worked examples, practice
                 questions, and homework all in one place.
               </p>

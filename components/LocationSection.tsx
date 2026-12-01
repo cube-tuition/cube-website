@@ -1,3 +1,5 @@
+import { fullAddress } from '@/lib/site'
+
 export default function LocationSection() {
   return (
     <section className="bg-white px-6 py-20">
@@ -57,7 +59,7 @@ export default function LocationSection() {
 
                 <div>
                   <h3 className="text-lg font-bold text-[#101828] mb-1">
-                    Level 6, 2 Help Street, Chatswood NSW 2067
+                    {fullAddress}
                   </h3>
                   <p className="text-gray-500">
                     Conveniently located near Chatswood Station.
@@ -101,7 +103,7 @@ export default function LocationSection() {
           <div className="rounded-3xl overflow-hidden shadow-lg border border-gray-100 min-h-[360px]">
             <iframe
               title="CUBE Tuition Location"
-              src="https://www.google.com/maps?q=Level%206%2C%202%20Help%20Street%2C%20Chatswood%20NSW%202067&output=embed"
+              src={`https://www.google.com/maps?q=${encodeURIComponent(fullAddress)}&output=embed`}
               className="w-full h-full min-h-[360px] border-0"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

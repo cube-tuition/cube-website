@@ -1,3 +1,12 @@
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Privacy Policy',
+  description:
+    'How CUBE Tuition collects, uses and protects the personal information families provide through this website.',
+  alternates: { canonical: '/privacy-policy' },
+}
+
 export default function PrivacyPolicyPage() {
   return (
     <main className="max-w-3xl mx-auto px-6 py-24">

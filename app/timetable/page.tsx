@@ -2,9 +2,10 @@ import TimetableView from '@/components/TimetableView'
 import { fetchTimetable } from '@/lib/timetable'
 
 export const metadata = {
-  title: 'Timetable — CUBE Tuition',
+  title: 'Class Timetable — Chatswood Tutoring',
   description:
     'CUBE Tuition timetable. Browse every Maths, English and Science class for Years 5–12 — filter by year, subject or day, and tap any class to book a free trial.',
+  alternates: { canonical: '/timetable' },
 }
 
 // Re-pull from the portal periodically so the term flips automatically by date.

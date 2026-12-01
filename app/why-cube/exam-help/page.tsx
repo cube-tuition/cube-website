@@ -3,9 +3,10 @@ import WhyCubeHero from '@/components/WhyCubeHero'
 import CtaBanner from '@/components/CtaBanner'
 
 export const metadata = {
-  title: 'Exam Help Drop-in Sessions — CUBE Tuition',
+  title: 'Free Exam Help Drop-in Sessions',
   description:
     'Free exam help drop-in sessions for every CUBE student. Book a slot in your student portal, tell us what you need help with, and walk in for one-on-one tutor support.',
+  alternates: { canonical: '/why-cube/exam-help' },
 }
 
 // ── Mockups ─────────────────────────────────────────────────────────────────

@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import { business, fullAddress } from '@/lib/site'
 import CtaBanner from '@/components/CtaBanner'
 
 export default function ContactPage() {
@@ -32,15 +33,15 @@ export default function ContactPage() {
         <div className="space-y-6">
           <div>
             <p className="font-semibold text-cube-navy mb-1">📞 Phone</p>
-            <a href="tel:0495044639" className="text-cube-blue">0495 044 639</a>
+            <a href={`tel:${business.phoneE164}`} className="text-cube-blue">{business.phone}</a>
           </div>
           <div>
             <p className="font-semibold text-cube-navy mb-1">✉️ Email</p>
-            <a href="mailto:admin@cubetuition.com.au" className="text-cube-blue">admin@cubetuition.com.au</a>
+            <a href={`mailto:${business.email}`} className="text-cube-blue">{business.email}</a>
           </div>
           <div>
             <p className="font-semibold text-cube-navy mb-1">📍 Address</p>
-            <p className="text-gray-600">Level 6, 2 Help Street, Chatswood NSW 2067</p>
+            <p className="text-gray-600">{fullAddress}</p>
           </div>
           <div>
             <p className="font-semibold text-cube-navy mb-2">🕐 Opening Hours</p>

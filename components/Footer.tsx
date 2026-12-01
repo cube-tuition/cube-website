@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { business } from '@/lib/site'
 
 const years = ['5', '6', '7', '8', '9', '10', '11', '12']
 
@@ -82,20 +83,20 @@ export default function Footer() {
               </p>
               <div className="flex flex-col gap-2.5 text-sm leading-relaxed">
                 <a
-                  href="mailto:admin@cubetuition.com.au"
+                  href={`mailto:${business.email}`}
                   className="text-[#DCE5FF]/80 hover:text-white transition break-all"
                 >
-                  admin@cubetuition.com.au
+                  {business.email}
                 </a>
                 <a
-                  href="tel:0495044639"
+                  href={`tel:${business.phoneE164}`}
                   className="text-[#DCE5FF]/80 hover:text-white transition tabular-nums"
                 >
-                  0495 044 639
+                  {business.phone}
                 </a>
                 <p className="text-[#DCE5FF]/60">
-                  Level 6, 2 Help Street<br />
-                  Chatswood NSW 2067
+                  {business.street}<br />
+                  {business.suburb} {business.state} {business.postcode}
                 </p>
               </div>
             </div>
