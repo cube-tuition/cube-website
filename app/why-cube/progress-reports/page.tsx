@@ -3,6 +3,8 @@ import WhyCubeHero from '@/components/WhyCubeHero'
 import CtaBanner from '@/components/CtaBanner'
 import ReportPreview from '@/components/ReportPreview'
 import PortalPreview from '@/components/PortalPreview'
+import AnalyticsPreview from '@/components/AnalyticsPreview'
+import { practiceQuestions } from '@/components/PracticeQuestions'
 
 export const metadata = {
   title: 'Progress Reports & Analytics',
@@ -12,43 +14,6 @@ export const metadata = {
 }
 
 // ── Mockups (moved from former homepage section) ───────────────────────────
-
-function AnalyticsMockup() {
-  const weeks = [42, 55, 51, 68, 63, 74, 71, 82, 79, 88]
-  const max = 100
-  const h = 80
-  return (
-    <div className="bg-white rounded-2xl border border-[#DEE7FF] p-6 shadow-sm w-full">
-      <div className="grid grid-cols-3 gap-3 mb-6">
-        {[
-          { label: 'Avg Score', value: '79%' },
-          { label: 'Homework', value: '94%' },
-          { label: 'Improvement', value: '+23%' },
-        ].map(s => (
-          <div key={s.label} className="bg-[#F8FAFF] rounded-xl p-3 text-center border border-[#DEE7FF]">
-            <p className="text-lg font-bold text-[#364466]">{s.value}</p>
-            <p className="text-[10px] text-[#325099]/70 font-medium mt-0.5">{s.label}</p>
-          </div>
-        ))}
-      </div>
-      <p className="text-[10px] tracking-[0.2em] uppercase text-[#325099] font-semibold mb-3">Score trend — last 10 weeks</p>
-      <div className="flex items-end gap-1.5" style={{ height: h + 16 }}>
-        {weeks.map((v, i) => (
-          <div key={i} className="flex-1 flex flex-col items-center gap-1">
-            <div
-              className="w-full rounded-t-md transition-all"
-              style={{
-                height: (v / max) * h,
-                background: i === weeks.length - 1 ? '#364466' : '#DEE7FF',
-              }}
-            />
-            <span className="text-[9px] text-[#364466]/40 font-medium">W{i + 1}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
 
 // ── Page ────────────────────────────────────────────────────────────────────
 
@@ -105,7 +70,7 @@ export default function ProgressReportsPage() {
           {/* Row 2 — Analytics (reversed) */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div className="md:pr-8 order-2 md:order-1">
-              <AnalyticsMockup />
+              <AnalyticsPreview />
             </div>
             <div className="order-1 md:order-2">
               <p
@@ -175,7 +140,7 @@ export default function ProgressReportsPage() {
               </ul>
             </div>
             <div className="md:pl-8">
-              <PortalPreview />
+              <PortalPreview practice={practiceQuestions} />
             </div>
           </div>
         </div>

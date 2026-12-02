@@ -5,13 +5,24 @@ import { useState } from 'react'
 /**
  * A pared-back, clickable version of the student portal
  * (portal.cubetuition.com.au). The screens, wording and colours come from the
- * portal's own nav, dashboard, class page (week tabs, weekly workbook,
- * locked solutions) and drop-in booking page; each screen is cut down to its
- * one main job, and everything shown can be clicked.
+ * portal's own nav, dashboard, class page (week tabs, weekly workbook, locked
+ * solutions), Practice page (the question bank) and drop-in booking page.
+ * Each screen is cut down to its one main job, and everything shown can be
+ * clicked.
  *
- * All data is invented. "Taylor" is not the name of any CUBE student or
- * tutor, and no tutor is named. Nothing here talks to the real portal.
+ * The student, classes, marks and sessions are invented ("Taylor" is not the
+ * name of any CUBE student or tutor, and no tutor is named). The practice
+ * questions are real question-bank questions, typeset on the server and
+ * passed in. Nothing here talks to the real portal.
  */
+
+export type PracticeQuestion = {
+  id: string
+  topic: string
+  marks: number
+  stem: React.ReactNode
+  solution: React.ReactNode
+}
 
 const TERM = 'Term 4 · 2026'
 const CURRENT_WEEK = 8
@@ -27,35 +38,35 @@ const CLASSES: {
   weeks: Week[]
 }[] = [
   {
-    name: 'Y9 Maths',
-    day: 'Monday',
-    time: '16:30–18:00',
+    name: 'Y11 Adv Maths',
+    day: 'Tuesday',
+    time: '18:00–20:00',
     col: { bg: '#DEE7FF', fg: '#062E63', line: '#325099' },
     weeks: [
-      { topic: 'Index Laws', quiz: null, att: 'Present' },
-      { topic: 'Fractional Indices & Surds', quiz: 72, att: 'Present' },
-      { topic: 'Algebraic Techniques', quiz: 78, att: 'Present' },
-      { topic: 'Linear Relationships', quiz: 70, att: 'Late' },
-      { topic: 'Coordinate Geometry', quiz: 82, att: 'Present' },
-      { topic: 'Equations & Inequalities', quiz: null, att: 'Absent' },
-      { topic: 'Quadratic Expressions', quiz: 85, att: 'Present' },
-      { topic: 'Simultaneous Equations', quiz: 90, att: 'Present' },
+      { topic: 'Functions & Relations', quiz: null, att: 'Present' },
+      { topic: 'Quadratics & Cubics', quiz: 70, att: 'Present' },
+      { topic: 'Further Functions', quiz: 75, att: 'Present' },
+      { topic: 'Trigonometric Ratios', quiz: 70, att: 'Late' },
+      { topic: 'Trig Identities & Equations', quiz: 80, att: 'Present' },
+      { topic: 'Index & Log Laws', quiz: null, att: 'Absent' },
+      { topic: 'Exponential & Log Functions', quiz: 85, att: 'Present' },
+      { topic: 'Introduction to Calculus', quiz: 90, att: 'Present' },
     ],
   },
   {
-    name: 'Y9 English',
-    day: 'Saturday',
-    time: '11:00–12:30',
-    col: { bg: '#FCE7F3', fg: '#9D174D', line: '#9D174D' },
+    name: 'Y11 Chemistry',
+    day: 'Wednesday',
+    time: '18:00–20:00',
+    col: { bg: '#D1FAE5', fg: '#065F46', line: '#065F46' },
     weeks: [
-      { topic: 'Narrative Voice', quiz: null, att: 'Present' },
-      { topic: 'Characterisation', quiz: 75, att: 'Present' },
-      { topic: 'Setting & Mood', quiz: 80, att: 'Present' },
-      { topic: 'Persuasive Techniques', quiz: 78, att: 'Present' },
-      { topic: 'Essay Structure', quiz: 84, att: 'Present' },
-      { topic: 'Poetry Analysis', quiz: 81, att: 'Late' },
-      { topic: 'Comparative Writing', quiz: 88, att: 'Present' },
-      { topic: 'Exam Preparation', quiz: 86, att: 'Present' },
+      { topic: 'Properties of Matter', quiz: null, att: 'Present' },
+      { topic: 'Atomic Structure', quiz: 75, att: 'Present' },
+      { topic: 'Periodicity', quiz: 80, att: 'Present' },
+      { topic: 'Chemical Bonding', quiz: 80, att: 'Present' },
+      { topic: 'The Mole Concept', quiz: 85, att: 'Present' },
+      { topic: 'Concentration', quiz: 80, att: 'Late' },
+      { topic: 'Gas Laws', quiz: 90, att: 'Present' },
+      { topic: 'Chemical Reactions', quiz: 85, att: 'Present' },
     ],
   },
 ]
@@ -72,62 +83,94 @@ const ATT_STYLE: Record<Attendance, { bg: string; fg: string }> = {
   Absent: { bg: '#FEE2E2', fg: '#991B1B' },
 }
 
-type View = 'home' | 'classes' | 'class' | 'dropin'
+// The portal's "How hard was it?" buttons.
+const RATINGS = [
+  { label: 'Easy', cls: 'text-[#166534] border-[#BBF7D0] hover:bg-[#F0FDF4]' },
+  { label: 'Medium', cls: 'text-[#1E40AF] border-[#BFDBFE] hover:bg-[#EFF6FF]' },
+  { label: 'Hard', cls: 'text-[#92400E] border-[#FDE68A] hover:bg-[#FFFBEB]' },
+  { label: 'Very hard', cls: 'text-[#991B1B] border-[#FECACA] hover:bg-[#FEF2F2]' },
+]
+
+type View = 'home' | 'classes' | 'class' | 'practice' | 'dropin'
 
 const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#325099]'
 const eyebrow = 'text-[9px] tracking-[0.28em] uppercase text-[#325099] font-semibold'
+const title = 'text-xl font-bold tracking-tight text-[#2A2035]'
 
-function TermChip({ dot = '#325099' }: { dot?: string }) {
+function TermChip() {
   return (
     <span className="inline-flex items-center gap-1 text-[9px] font-semibold text-[#062E63] bg-white border border-[#DEE7FF] px-2 py-0.5 rounded-full whitespace-nowrap">
-      <span className="w-1 h-1 rounded-full" style={{ background: dot }} />
+      <span className="w-1 h-1 rounded-full bg-[#325099]" />
       {TERM}
     </span>
   )
 }
 
-export default function PortalPreview() {
+export default function PortalPreview({ practice }: { practice: PracticeQuestion[] }) {
   const [view, setView] = useState<View>('home')
+  // Until the first click, the shortcuts pulse to show the demo is live.
+  const [touched, setTouched] = useState(false)
   const [classIdx, setClassIdx] = useState(0)
   const [week, setWeek] = useState(CURRENT_WEEK)
   const [booked, setBooked] = useState<string | null>(null)
 
-  const openClass = (i: number) => {
-    setClassIdx(i)
-    setWeek(CURRENT_WEEK)
-    setView('class')
-  }
+  const topics = [...new Set(practice.map((q) => q.topic))]
+  const [topic, setTopic] = useState(topics[0])
+  const [done, setDone] = useState<string[]>([])
+  const [showSolution, setShowSolution] = useState(false)
+
+  const go = (v: View) => { setTouched(true); setView(v) }
+  const openClass = (i: number) => { setClassIdx(i); setWeek(CURRENT_WEEK); go('class') }
 
   const cls = CLASSES[classIdx]
   const wk: Week | undefined = cls.weeks[week - 1]
 
+  const inTopic = practice.filter((q) => q.topic === topic)
+  const stream = inTopic.filter((q) => !done.includes(q.id))
+  const question = stream[0]
+
   const nav: { label: string; target: View; active: boolean }[] = [
     { label: 'Home', target: 'home', active: view === 'home' },
     { label: 'Classes', target: 'classes', active: view === 'classes' || view === 'class' },
+    { label: 'Resources', target: 'practice', active: view === 'practice' },
     { label: 'Drop-in Help', target: 'dropin', active: view === 'dropin' },
   ]
 
   const screen = (v: View) =>
-    `[grid-area:1/1] transition-opacity duration-200 ${view === v ? 'opacity-100' : 'opacity-0 invisible'}`
+    `[grid-area:1/1] min-w-0 transition-opacity duration-200 ${view === v ? 'opacity-100' : 'opacity-0 invisible'}`
 
   return (
     <div className="w-full">
+      <style>{css}</style>
+
+      {/* Says plainly that this is a working demo */}
+      <div className="flex items-center justify-between gap-3 mb-2 px-1">
+        <span className="inline-flex items-center gap-2 text-[10px] font-bold tracking-[0.18em] uppercase text-[#325099]">
+          <span className="relative flex w-2 h-2">
+            {!touched && <span className="ppx-ping absolute inset-0 rounded-full bg-[#325099]" />}
+            <span className="relative w-2 h-2 rounded-full bg-[#325099]" />
+          </span>
+          Interactive demo
+        </span>
+        <span className="text-[11px] font-semibold text-[#364466]/70">Click anything to try it ↓</span>
+      </div>
+
       <div className="rounded-2xl border border-[#DEE7FF] shadow-sm overflow-hidden bg-white">
         {/* Portal nav */}
-        <div className="flex items-center justify-between gap-2 px-4 py-2.5 border-b border-[#DEE7FF]">
+        <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-2.5 border-b border-[#DEE7FF]">
           <div className="flex items-center gap-1.5 shrink-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/Logo.svg" alt="" className="h-4 w-auto" />
             <span className="text-sm font-bold tracking-tight text-[#062E63]">CUBE</span>
           </div>
-          <div className="flex items-center gap-0.5 min-w-0">
+          <div className="flex items-center min-w-0">
             {nav.map((n) => (
               <button
                 key={n.label}
                 type="button"
                 aria-pressed={n.active}
-                onClick={() => setView(n.target)}
-                className={`text-[10px] px-2.5 py-1 rounded-full whitespace-nowrap cursor-pointer transition-colors ${focusRing} ${
+                onClick={() => go(n.target)}
+                className={`text-[10px] px-2 py-1 rounded-full whitespace-nowrap cursor-pointer transition-colors ${focusRing} ${
                   n.active ? 'bg-[#DEE7FF] text-[#062E63] font-semibold' : 'text-[#2A2035]/70 font-medium hover:text-[#062E63] hover:bg-[#F8FAFF]'
                 }`}
               >
@@ -141,8 +184,8 @@ export default function PortalPreview() {
           </span>
         </div>
 
-        {/* The four screens share one grid cell, so the frame keeps the height
-            of the tallest and nothing jumps when moving between them. */}
+        {/* The screens share one grid cell, so the frame keeps the height of
+            the tallest and nothing jumps when moving between them. */}
         <div className="grid grid-cols-[minmax(0,1fr)] px-4 py-5">
           {/* ── Home ── */}
           <div className={screen('home')} aria-hidden={view !== 'home'}>
@@ -150,24 +193,24 @@ export default function PortalPreview() {
               <p className={eyebrow}>Good afternoon, Taylor</p>
               <TermChip />
             </div>
-            <p className="text-xl font-bold tracking-tight text-[#2A2035] mb-4" style={{ fontFamily: 'var(--font-outfit)' }}>
-              Ready when you are. 👋
-            </p>
+            <p className={`${title} mb-4`} style={{ fontFamily: 'var(--font-outfit)' }}>Ready when you are. 👋</p>
 
-            <div className="grid grid-cols-2 gap-2 mb-4">
+            <div className="grid grid-cols-3 gap-2 mb-4">
               {[
                 { label: 'Classes', emoji: '📈', accent: '#DEE7FF', target: 'classes' as View },
+                { label: 'Resources', emoji: '📚', accent: '#FEF3C7', target: 'practice' as View },
                 { label: 'Drop-in Help', emoji: '🙋', accent: '#D1FAE5', target: 'dropin' as View },
               ].map((c) => (
                 <button
                   key={c.label}
                   type="button"
-                  onClick={() => setView(c.target)}
-                  className={`group bg-white rounded-xl border border-[#DEE7FF] px-3 py-2.5 flex items-center gap-2.5 text-left cursor-pointer hover:border-[#BACBFF] hover:bg-[#F8FAFF] transition-colors ${focusRing}`}
+                  onClick={() => go(c.target)}
+                  className={`ppx-tile group bg-white rounded-xl border border-[#DEE7FF] px-2 py-2.5 flex flex-col items-center gap-1.5 text-center cursor-pointer hover:border-[#325099] hover:-translate-y-0.5 hover:shadow-md transition ${focusRing} ${touched ? '' : 'ppx-hint'}`}
                 >
-                  <span className="w-8 h-8 rounded-lg flex items-center justify-center text-base shrink-0" style={{ background: c.accent }}>{c.emoji}</span>
-                  <span className="flex-1 text-[12px] font-semibold text-[#2A2035]">{c.label}</span>
-                  <span className="text-[#325099] text-xs transition-transform group-hover:translate-x-0.5">→</span>
+                  <span className="w-8 h-8 rounded-lg flex items-center justify-center text-base" style={{ background: c.accent }}>{c.emoji}</span>
+                  <span className="text-[11px] font-semibold text-[#2A2035] leading-tight">
+                    {c.label} <span className="text-[#325099] inline-block transition-transform group-hover:translate-x-0.5">→</span>
+                  </span>
                 </button>
               ))}
             </div>
@@ -176,14 +219,16 @@ export default function PortalPreview() {
             <button
               type="button"
               onClick={() => openClass(0)}
-              className={`group w-full flex items-center gap-3 rounded-xl px-3 py-2.5 border border-[#DEE7FF] bg-[#F8FAFF] text-left cursor-pointer hover:border-[#BACBFF] transition-colors ${focusRing}`}
+              className={`group w-full flex items-center gap-3 rounded-xl px-3 py-2.5 border border-[#DEE7FF] bg-[#F8FAFF] text-left cursor-pointer hover:border-[#325099] hover:shadow-md transition ${focusRing}`}
             >
               <span className="w-1 h-8 rounded-full shrink-0" style={{ background: CLASSES[0].col.fg }} />
               <span className="flex-1 min-w-0">
                 <span className="block font-semibold text-[12px] text-[#2A2035]">{CLASSES[0].name}</span>
                 <span className="block text-[10px] text-[#2A2035]/60">🕐 {CLASSES[0].time}</span>
               </span>
-              <span className="text-[#325099] text-xs transition-transform group-hover:translate-x-0.5">→</span>
+              <span className="text-[10px] font-semibold text-[#325099] whitespace-nowrap">
+                Open <span className="inline-block transition-transform group-hover:translate-x-0.5">→</span>
+              </span>
             </button>
           </div>
 
@@ -193,16 +238,14 @@ export default function PortalPreview() {
               <p className={eyebrow}>Your classes</p>
               <TermChip />
             </div>
-            <p className="text-xl font-bold tracking-tight text-[#2A2035] mb-4" style={{ fontFamily: 'var(--font-outfit)' }}>
-              Classes
-            </p>
+            <p className={`${title} mb-4`} style={{ fontFamily: 'var(--font-outfit)' }}>Classes</p>
             <div className="grid grid-cols-2 gap-2.5">
               {CLASSES.map((c, i) => (
                 <button
                   key={c.name}
                   type="button"
                   onClick={() => openClass(i)}
-                  className={`group rounded-xl border border-[#DEE7FF] bg-white overflow-hidden text-left cursor-pointer hover:border-[#BACBFF] hover:shadow-md transition ${focusRing}`}
+                  className={`group rounded-xl border border-[#DEE7FF] bg-white overflow-hidden text-left cursor-pointer hover:border-[#325099] hover:-translate-y-0.5 hover:shadow-md transition ${focusRing}`}
                 >
                   <span className="block h-1 w-full" style={{ background: c.col.line }} />
                   <span className="block p-3">
@@ -221,18 +264,18 @@ export default function PortalPreview() {
           <div className={screen('class')} aria-hidden={view !== 'class'}>
             <button
               type="button"
-              onClick={() => setView('classes')}
-              className={`text-[10px] font-semibold text-[#325099] hover:text-[#062E63] cursor-pointer rounded ${focusRing}`}
+              onClick={() => go('classes')}
+              className={`text-[10px] font-semibold text-[#325099] hover:text-[#062E63] hover:underline cursor-pointer rounded ${focusRing}`}
             >
               ← Your classes
             </button>
             <div className="flex items-baseline justify-between gap-2 mt-1.5 mb-3">
-              <p className="text-xl font-bold tracking-tight text-[#2A2035]" style={{ fontFamily: 'var(--font-outfit)' }}>{cls.name}</p>
+              <p className={title} style={{ fontFamily: 'var(--font-outfit)' }}>{cls.name}</p>
               <p className="text-[10px] text-[#2A2035]/60 whitespace-nowrap">{cls.day} · {cls.time}</p>
             </div>
 
+            <p className="text-[9px] text-[#2A2035]/45 mb-1.5">Pick a week</p>
             <div className="flex items-center justify-between gap-0.5 mb-3">
-              <span className="text-[8px] font-bold uppercase tracking-wider text-[#2A2035]/35">Week</span>
               {Array.from({ length: 10 }, (_, i) => i + 1).map((w) => {
                 const has = w <= cls.weeks.length
                 const active = w === week
@@ -243,10 +286,10 @@ export default function PortalPreview() {
                     aria-pressed={active}
                     aria-label={`Week ${w}`}
                     onClick={() => setWeek(w)}
-                    className={`relative shrink-0 w-[22px] h-[22px] sm:w-7 sm:h-7 rounded-full text-[10px] sm:text-[11px] font-semibold border cursor-pointer transition-colors ${focusRing}`}
+                    className={`relative shrink-0 w-[24px] h-[24px] sm:w-8 sm:h-8 rounded-full text-[10px] sm:text-[11px] font-semibold border border-[#DEE7FF] cursor-pointer transition hover:scale-110 hover:border-[#325099] ${focusRing}`}
                     style={{
                       background: active ? cls.col.bg : '#fff',
-                      borderColor: active ? cls.col.fg : '#DEE7FF',
+                      borderColor: active ? cls.col.fg : undefined,
                       color: active ? cls.col.fg : has ? '#2A2035' : '#B9C2D6',
                     }}
                   >
@@ -287,12 +330,96 @@ export default function PortalPreview() {
             </div>
           </div>
 
+          {/* ── Practice: the question bank ── */}
+          <div className={screen('practice')} aria-hidden={view !== 'practice'}>
+            <p className={`${eyebrow} mb-2`}>Resources</p>
+            <p className={`${title} mb-1`} style={{ fontFamily: 'var(--font-outfit)' }}>Practice</p>
+            <p className="text-[10px] text-[#2A2035]/60 leading-relaxed mb-3">
+              Do each question, then tap how hard it felt to get the next one.
+            </p>
+
+            <div className="flex flex-wrap gap-1.5 mb-1.5">
+              {topics.map((t) => {
+                const on = t === topic
+                return (
+                  <button
+                    key={t}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => { setTopic(t); setShowSolution(false) }}
+                    className={`text-[10px] font-semibold px-2.5 py-1 rounded-full border cursor-pointer transition-colors ${focusRing} ${
+                      on ? 'bg-[#325099] text-white border-[#325099]' : 'bg-white text-[#2A2035]/60 border-[#DEE7FF] hover:border-[#325099] hover:text-[#062E63]'
+                    }`}
+                  >
+                    {t}
+                  </button>
+                )
+              })}
+            </div>
+            <p className="text-[9px] text-[#2A2035]/45 mb-2">
+              {stream.length} question{stream.length === 1 ? '' : 's'} to go
+              {inTopic.length > stream.length ? ` · ${inTopic.length - stream.length} done` : ''}
+            </p>
+
+            {question ? (
+              <div className="rounded-xl border border-[#E5ECFF] shadow-sm overflow-hidden">
+                <div className="px-3 pt-3 pb-2.5">
+                  <p className="text-[9px] font-semibold text-[#325099]/70 mb-1.5">
+                    {inTopic.length - stream.length + 1}. {question.topic}
+                  </p>
+                  <div className="flex items-start gap-2">
+                    <div className="ppx-math flex-1 min-w-0 text-[12px] text-[#1f2a44] leading-relaxed">{question.stem}</div>
+                    <span className="text-[10px] text-[#2A2035]/45 shrink-0 mt-0.5">[{question.marks}]</span>
+                  </div>
+                  {showSolution && (
+                    <div className="ppx-math mt-2 px-2.5 py-2 rounded-md bg-[#F0FDF4] border-l-[3px] border-[#16A34A] text-[11px] text-[#166534] leading-relaxed">
+                      <span className="font-semibold">Solution. </span>
+                      {question.solution}
+                    </div>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setShowSolution((s) => !s)}
+                    className={`mt-2 text-[10px] font-semibold text-[#325099] hover:text-[#062E63] underline underline-offset-2 cursor-pointer rounded ${focusRing}`}
+                  >
+                    {showSolution ? 'Hide solution' : 'Show solution'}
+                  </button>
+                </div>
+                <div className="px-3 py-2 bg-[#F8FAFF] border-t border-[#EEF2FF]">
+                  <p className="text-[9px] font-semibold text-[#2A2035]/50 mb-1.5">How hard was it?</p>
+                  <div className="grid grid-cols-4 gap-1.5">
+                    {RATINGS.map((r) => (
+                      <button
+                        key={r.label}
+                        type="button"
+                        onClick={() => { setDone((d) => [...d, question.id]); setShowSolution(false) }}
+                        className={`text-[9px] sm:text-[10px] font-semibold px-1 py-1.5 rounded-lg border bg-white cursor-pointer transition-colors ${r.cls} ${focusRing}`}
+                      >
+                        {r.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="rounded-xl border border-[#DEE7FF] px-3 py-5 text-center">
+                <p className="text-2xl mb-1">🏆</p>
+                <p className="text-[12px] font-semibold text-[#2A2035]">You’ve done every question here!</p>
+                <button
+                  type="button"
+                  onClick={() => setDone((d) => d.filter((id) => !inTopic.some((q) => q.id === id)))}
+                  className={`mt-2 text-[10px] font-semibold text-[#325099] hover:text-[#062E63] underline underline-offset-2 cursor-pointer rounded ${focusRing}`}
+                >
+                  Try them again
+                </button>
+              </div>
+            )}
+          </div>
+
           {/* ── Drop-in booking ── */}
           <div className={screen('dropin')} aria-hidden={view !== 'dropin'}>
             <p className={`${eyebrow} mb-2`}>Free exam &amp; homework help</p>
-            <p className="text-xl font-bold tracking-tight text-[#2A2035] mb-4" style={{ fontFamily: 'var(--font-outfit)' }}>
-              Book a drop-in session.
-            </p>
+            <p className={`${title} mb-4`} style={{ fontFamily: 'var(--font-outfit)' }}>Book a drop-in session.</p>
             <div className="space-y-1.5">
               {SESSIONS.map((s) => {
                 const isBooked = booked === s.id
@@ -304,10 +431,10 @@ export default function PortalPreview() {
                     disabled={full}
                     aria-pressed={isBooked}
                     onClick={() => setBooked(isBooked ? null : s.id)}
-                    className={`w-full flex items-center gap-3 rounded-xl border px-3 py-2 text-left transition-colors ${focusRing} ${
+                    className={`w-full flex items-center gap-3 rounded-xl border px-3 py-2 text-left transition ${focusRing} ${
                       isBooked ? 'border-[#10b981] bg-[#D1FAE5] cursor-pointer'
                       : full ? 'border-[#FCA5A5] bg-[#FEE2E2] cursor-not-allowed'
-                      : 'border-[#DEE7FF] bg-white hover:border-[#BACBFF] hover:bg-[#F8FAFF] cursor-pointer'
+                      : 'border-[#DEE7FF] bg-white hover:border-[#325099] hover:shadow-md cursor-pointer'
                     }`}
                   >
                     <span className={`w-10 h-10 rounded-lg flex flex-col items-center justify-center shrink-0 border bg-white ${isBooked ? 'border-[#10b981]' : full ? 'border-[#FCA5A5]' : 'border-[#DEE7FF]'}`}>
@@ -326,11 +453,11 @@ export default function PortalPreview() {
                       </span>
                     </span>
                     {isBooked ? (
-                      <span className="text-[9px] font-bold uppercase tracking-widest text-[#065F46]">Booked</span>
+                      <span className="text-[9px] font-bold uppercase tracking-widest text-[#065F46]">Booked ✓</span>
                     ) : full ? (
                       <span className="text-[9px] font-bold uppercase tracking-widest text-[#991B1B]">Full</span>
                     ) : (
-                      <span className="text-[11px] font-semibold text-[#325099] whitespace-nowrap">Book →</span>
+                      <span className="text-[10px] font-semibold text-white bg-[#325099] px-2.5 py-1 rounded-full whitespace-nowrap">Book →</span>
                     )}
                   </button>
                 )
@@ -344,8 +471,32 @@ export default function PortalPreview() {
       </div>
 
       <p className="text-[11px] text-[#364466]/50 text-center mt-3">
-        Our student portal, with a made-up student. Click around.
+        Our student portal, with a made-up student and real question-bank questions.
       </p>
     </div>
   )
 }
+
+const css = `
+/* A soft pulse on the "Interactive demo" dot and the Home shortcuts, until
+   the first click. */
+.ppx-ping { animation: ppx-ping 1.6s cubic-bezier(0, 0, .2, 1) infinite; }
+@keyframes ppx-ping { 0% { transform: scale(1); opacity: .7; } 80%, 100% { transform: scale(2.6); opacity: 0; } }
+.ppx-hint { animation: ppx-ring 2.2s ease-in-out infinite; }
+.ppx-hint:nth-child(2) { animation-delay: .25s; }
+.ppx-hint:nth-child(3) { animation-delay: .5s; }
+@keyframes ppx-ring {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(50, 80, 153, 0); border-color: #DEE7FF; }
+  50% { box-shadow: 0 0 0 4px rgba(50, 80, 153, .14); border-color: #325099; }
+}
+
+/* Typeset maths inside the small cards */
+.ppx-math .katex { font-size: 1em; }
+.ppx-math .ppx-display { margin: 0.35rem 0; overflow-x: auto; overflow-y: hidden; }
+.ppx-math .katex-display { margin: 0; text-align: left; }
+.ppx-math .katex-display > .katex { text-align: left; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ppx-ping, .ppx-hint { animation: none; }
+}
+`
