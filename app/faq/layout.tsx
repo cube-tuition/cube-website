@@ -6,7 +6,7 @@ import { ORGANIZATION_ID } from '@/lib/structured-data'
 export const metadata: Metadata = {
   title: 'Tutoring FAQ — Fees, Trials & Enrolment',
   description:
-    'Answers to common questions about CUBE Tuition — how the 2-week free trial works, trialling multiple courses, joining mid-term, and how to enrol.',
+    'Answers to common questions about CUBE Tuition — class sizes, lesson length, what the fee includes, progress reports, the 2-week free trial and how to enrol.',
   alternates: { canonical: '/faq' },
 }
 
