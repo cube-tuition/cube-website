@@ -17,14 +17,14 @@ export const business = {
   phone: '0495 044 639',
   /** Dialable form for tel: links and structured data. */
   phoneE164: '+61495044639',
-  street: 'Unit 602, 2 Help Street',
+  street: 'Suite 602, 2 Help Street',
   suburb: 'Chatswood',
   state: 'NSW',
   postcode: '2067',
   countryCode: 'AU',
 } as const
 
-/** "Unit 602, 2 Help Street, Chatswood NSW 2067" */
+/** "Suite 602, 2 Help Street, Chatswood NSW 2067" */
 export const fullAddress =
   `${business.street}, ${business.suburb} ${business.state} ${business.postcode}`
 
