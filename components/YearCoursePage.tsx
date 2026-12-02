@@ -16,6 +16,58 @@ function cardMaxWidth(count: number): string {
   return 'max-w-[340px]'
 }
 
+const icon = (path: React.ReactNode) => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    {path}
+  </svg>
+)
+
+// Each card links to the "Why CUBE" page that explains it in full.
+const FEATURES = [
+  {
+    href: '/why-cube/small-classes',
+    eyebrow: 'Class size',
+    title: 'Small classes',
+    body: 'Maximum 7 students per class. Tutors give every student individual attention while keeping a strong class culture.',
+    cta: 'How classes run',
+    icon: icon(
+      <>
+        <circle cx="9" cy="8" r="3.2" />
+        <path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" />
+        <circle cx="17.5" cy="9" r="2.4" />
+        <path d="M16.5 13.7c2.6.2 4.5 2 4.5 4.8" />
+      </>,
+    ),
+  },
+  {
+    href: '/why-cube/resources',
+    eyebrow: 'Resources',
+    title: 'Weekly materials',
+    body: 'Every course includes structured workbooks, homework, revision quizzes and additional practice questions.',
+    cta: 'See real examples',
+    icon: icon(
+      <>
+        <path d="M12 6.5C10.2 5.2 7.7 4.6 4 4.8v13c3.7-.2 6.2.4 8 1.7" />
+        <path d="M12 6.5c1.8-1.3 4.3-1.9 8-1.7v13c-3.7-.2-6.2.4-8 1.7" />
+        <path d="M12 6.5v13" />
+      </>,
+    ),
+  },
+  {
+    href: '/why-cube/progress-reports',
+    eyebrow: 'Progress tracking',
+    title: 'Reports & analytics',
+    body: 'Detailed term reports, weekly quiz tracking and visual progress dashboards — so students and parents always know exactly where they stand and what to work on next.',
+    cta: 'See a sample report',
+    icon: icon(
+      <>
+        <path d="M4 4v15.5h16" />
+        <path d="M7.5 14.5l3.5-4 3 2.5 4.5-6" />
+      </>,
+    ),
+  },
+]
+
 export default function YearCoursePage({ yearId }: { yearId: string }) {
   const data = courseData[yearId]
   if (!data) return notFound()
@@ -81,46 +133,35 @@ export default function YearCoursePage({ yearId }: { yearId: string }) {
       {/* Course Overview */}
       <section className="bg-white px-6 py-20">
         <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-            <div className="rounded-[2rem] bg-[#F4F4F4] p-8 border border-[#DEE7FF]">
-              <p className="text-xs tracking-[0.25em] uppercase text-[#325099] font-semibold mb-4">
-                Class Size
-              </p>
-              <h3 className="text-2xl font-semibold text-[#364466] mb-3">
-                Small classes
-              </h3>
-              <p className="text-gray-600 text-sm leading-relaxed">
-                Maximum 7 students per class. Tutors give every student
-                individual attention while keeping a strong class culture.
-              </p>
-            </div>
+          {/* Three reasons, each leading to its own page */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-16">
+            {FEATURES.map((f) => (
+              <Link
+                key={f.href}
+                href={f.href}
+                className="group relative flex flex-col rounded-3xl border border-[#DEE7FF] bg-white p-7 overflow-hidden transition duration-300 hover:-translate-y-1 hover:border-[#BACBFF] hover:shadow-xl hover:shadow-[#325099]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#325099]"
+              >
+                {/* Soft wash that fades in on hover */}
+                <span className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#F8FAFF] via-white to-[#EEF2FF] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
-            <div className="rounded-[2rem] bg-[#DEE7FF] p-8 border border-[#BACBFF]">
-              <p className="text-xs tracking-[0.25em] uppercase text-[#325099] font-semibold mb-4">
-                Resources
-              </p>
-              <h3 className="text-2xl font-semibold text-[#364466] mb-3">
-                Weekly materials
-              </h3>
-              <p className="text-[#364466] text-sm leading-relaxed">
-                Every course includes structured workbooks, homework, revision
-                quizzes and additional practice questions.
-              </p>
-            </div>
+                <span className="relative flex items-center justify-between mb-6">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF2FF] text-[#325099] transition-colors duration-300 group-hover:bg-[#364466] group-hover:text-white">
+                    {f.icon}
+                  </span>
+                  <span className="text-[10px] tracking-[0.25em] uppercase text-[#325099]/70 font-semibold">
+                    {f.eyebrow}
+                  </span>
+                </span>
 
-            <div className="rounded-[2rem] bg-[#364466] p-8">
-              <p className="text-xs tracking-[0.25em] uppercase text-[#BACBFF] font-semibold mb-4">
-                Progress Tracking
-              </p>
-              <h3 className="text-2xl font-semibold text-white mb-3">
-                Reports &amp; analytics
-              </h3>
-              <p className="text-[#DEE7FF] text-sm leading-relaxed">
-                Detailed term reports, weekly quiz tracking and visual progress
-                dashboards — so students and parents always know exactly where
-                they stand and what to work on next.
-              </p>
-            </div>
+                <h2 className="relative text-xl font-semibold text-[#364466] mb-2">{f.title}</h2>
+                <p className="relative text-sm text-gray-500 leading-relaxed mb-6 flex-1">{f.body}</p>
+
+                <span className="relative inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em] uppercase text-[#325099]">
+                  {f.cta}
+                  <span className="transition-transform duration-300 group-hover:translate-x-1.5">→</span>
+                </span>
+              </Link>
+            ))}
           </div>
 
           {/* What this year covers */}
