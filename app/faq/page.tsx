@@ -53,6 +53,8 @@ export default function FAQPage() {
             >
               <button
                 onClick={() => setOpenIndex(isOpen ? null : i)}
+                aria-expanded={isOpen}
+                aria-controls={`faq-answer-${i}`}
                 className="w-full text-left px-6 py-5 flex justify-between items-center gap-4 font-semibold text-[#364466]"
               >
                 <span className="flex-1">{faq.q}</span>
@@ -65,11 +67,15 @@ export default function FAQPage() {
                   +
                 </span>
               </button>
-              {isOpen && (
-                <div className="px-6 pb-5 text-sm md:text-base text-[#364466]/70 leading-relaxed border-t border-[#DEE7FF] pt-4">
-                  {faq.a}
-                </div>
-              )}
+              {/* Always in the page so search engines can read it; only
+                  hidden from view until the question is opened. */}
+              <div
+                id={`faq-answer-${i}`}
+                hidden={!isOpen}
+                className="px-6 pb-5 text-sm md:text-base text-[#364466]/70 leading-relaxed border-t border-[#DEE7FF] pt-4"
+              >
+                {faq.a}
+              </div>
             </div>
           )
         })}
