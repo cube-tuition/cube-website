@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import WhyCubeHero from '@/components/WhyCubeHero'
 import CtaBanner from '@/components/CtaBanner'
+import ReportPreview from '@/components/ReportPreview'
 
 export const metadata = {
   title: 'Progress Reports & Analytics',
@@ -10,48 +11,6 @@ export const metadata = {
 }
 
 // ── Mockups (moved from former homepage section) ───────────────────────────
-
-function ReportMockup() {
-  const subjects = [
-    { name: 'Algebra',      score: 88, color: 'bg-[#364466]' },
-    { name: 'Geometry',     score: 74, color: 'bg-[#325099]' },
-    { name: 'Statistics',   score: 92, color: 'bg-[#BACBFF]' },
-    { name: 'Trigonometry', score: 61, color: 'bg-[#DEE7FF]' },
-  ]
-  return (
-    <div className="bg-white rounded-2xl border border-[#DEE7FF] p-6 shadow-sm w-full">
-      <div className="flex items-center justify-between mb-5">
-        <div>
-          <p className="text-[10px] tracking-[0.2em] uppercase text-[#325099] font-semibold mb-1">Term 2 Report</p>
-          <p className="text-base font-semibold text-[#364466]">Maths Advanced</p>
-        </div>
-        <div className="bg-[#EEF2FF] rounded-xl px-3 py-1.5 text-center">
-          <p className="text-xs text-[#325099] font-semibold">Overall</p>
-          <p className="text-xl font-bold text-[#364466]">79%</p>
-        </div>
-      </div>
-      <div className="space-y-3 mb-5">
-        {subjects.map(s => (
-          <div key={s.name}>
-            <div className="flex justify-between text-xs mb-1">
-              <span className="text-[#364466] font-medium">{s.name}</span>
-              <span className="text-[#325099] font-semibold">{s.score}%</span>
-            </div>
-            <div className="h-2 bg-[#F4F4F4] rounded-full overflow-hidden">
-              <div className={`h-full ${s.color} rounded-full`} style={{ width: `${s.score}%` }} />
-            </div>
-          </div>
-        ))}
-      </div>
-      <div className="bg-[#F8FAFF] rounded-xl p-3 border border-[#DEE7FF]">
-        <p className="text-[10px] tracking-[0.15em] uppercase text-[#325099] font-semibold mb-1">Teacher Note</p>
-        <p className="text-xs text-[#364466]/70 leading-relaxed">
-          Great improvement in Statistics this term. Focus on Trigonometry identities before the next exam.
-        </p>
-      </div>
-    </div>
-  )
-}
 
 function AnalyticsMockup() {
   const weeks = [42, 55, 51, 68, 63, 74, 71, 82, 79, 88]
@@ -172,7 +131,7 @@ export default function ProgressReportsPage() {
               </ul>
             </div>
             <div className="md:pl-8">
-              <ReportMockup />
+              <ReportPreview />
             </div>
           </div>
 
