@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import ResourcesShowcase from '@/components/ResourcesShowcase'
 
 // ── Compact mockups ──────────────────────────────────────────────────────────
 
@@ -68,42 +69,6 @@ function ProgressMockup() {
             </div>
           ))}
         </div>
-      </div>
-    </div>
-  )
-}
-
-function ResourcesMockup() {
-  const items = [
-    { icon: '📘', label: 'Workbook · Ch.6', sub: 'Algebra fundamentals', tag: 'Lesson 8', tagColor: 'bg-[#DEE7FF] text-[#325099]' },
-    { icon: '📝', label: 'Weekly Quiz', sub: 'Worked solutions inc.', tag: 'New', tagColor: 'bg-[#D1FAE5] text-[#065F46]' },
-    { icon: '📊', label: 'Mid-term Exam', sub: 'Full markscheme', tag: 'Week 5', tagColor: 'bg-[#FEF3C7] text-[#92400E]' },
-    { icon: '🧮', label: 'Practice Set', sub: '40 extra questions', tag: 'Bonus', tagColor: 'bg-[#FCE7F3] text-[#9D174D]' },
-  ]
-  return (
-    <div className="bg-white rounded-2xl border border-[#DEE7FF] p-5 shadow-sm w-full">
-      <div className="flex items-center justify-between mb-4">
-        <p className="text-[10px] tracking-[0.2em] uppercase text-[#325099] font-semibold">
-          Term Resources
-        </p>
-        <p className="text-[10px] text-[#364466]/50">+12 more</p>
-      </div>
-      <div className="space-y-2">
-        {items.map((it) => (
-          <div
-            key={it.label}
-            className="flex items-center gap-3 bg-[#F8FAFF] rounded-xl px-3.5 py-2.5 border border-[#DEE7FF]"
-          >
-            <span className="text-base">{it.icon}</span>
-            <div className="flex-1 min-w-0">
-              <p className="text-xs font-semibold text-[#364466] truncate">{it.label}</p>
-              <p className="text-[10px] text-[#364466]/50 truncate">{it.sub}</p>
-            </div>
-            <span className={`text-[9px] font-semibold px-2 py-0.5 rounded-full ${it.tagColor}`}>
-              {it.tag}
-            </span>
-          </div>
-        ))}
       </div>
     </div>
   )
@@ -243,7 +208,7 @@ const rows: Differentiator[] = [
     description:
       'Structured workbooks every lesson, weekly revision quizzes, mid-term and end-of-term exams, plus extra practice sets with worked solutions.',
     href: '/why-cube/resources',
-    Mockup: ResourcesMockup,
+    Mockup: ResourcesShowcase,
   },
   {
     id: 'small-classes',
