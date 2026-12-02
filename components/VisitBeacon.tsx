@@ -1,6 +1,7 @@
 'use client'
 import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
+import { sendVisit } from '@/lib/track'
 
 /*
  * Pageview beacon — fires once per route change, straight to the portal's
@@ -10,8 +11,6 @@ import { usePathname } from 'next/navigation'
  * no cookies, no IDs, no third parties. Fire-and-forget: a failed beacon
  * must never affect the page.
  */
-const PORTAL_URL = process.env.NEXT_PUBLIC_PORTAL_URL ?? 'https://portal.cubetuition.com.au'
-
 export default function VisitBeacon() {
   const pathname = usePathname()
 
@@ -24,14 +23,7 @@ export default function VisitBeacon() {
       const first = localStorage.getItem(KEY) !== today
       if (first) localStorage.setItem(KEY, today)
 
-      const body = JSON.stringify({ path: pathname, first })
-      const url = `${PORTAL_URL}/api/website-visit`
-      // sendBeacon survives navigation. The blob is text/plain because that is
-      // a CORS-safelisted type (an application/json beacon gets preflighted and
-      // dropped); the endpoint parses the body as JSON regardless.
-      if (!(navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'text/plain;charset=UTF-8' })))) {
-        fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body, keepalive: true }).catch(() => {})
-      }
+      sendVisit(pathname, first)
     } catch { /* storage blocked or offline — never let analytics break the site */ }
   }, [pathname])
 

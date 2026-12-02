@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react'
 import { business, fullAddress } from '@/lib/site'
+import { trackStep } from '@/lib/track'
 import CtaBanner from '@/components/CtaBanner'
 
 export default function ContactPage() {
@@ -17,8 +18,15 @@ export default function ContactPage() {
       phone:     (form.elements.namedItem('phone')     as HTMLInputElement).value,
       message:   (form.elements.namedItem('message')   as HTMLTextAreaElement).value,
     }
-    const res = await fetch('/api/contact', { method: 'POST', body: JSON.stringify(data) })
-    setStatus(res.ok ? 'sent' : 'error')
+    try {
+      const res = await fetch('/api/contact', { method: 'POST', body: JSON.stringify(data) })
+      trackStep(res.ok ? 'contact/sent' : 'contact/send-failed')
+      setStatus(res.ok ? 'sent' : 'error')
+    } catch {
+      // Network failure: show the error instead of leaving the button on "Sending...".
+      trackStep('contact/send-failed')
+      setStatus('error')
+    }
   }
 
   return (

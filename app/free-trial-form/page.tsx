@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { trackStep } from '@/lib/track'
 
 const YEARS = ['Year 5', 'Year 6', 'Year 7', 'Year 8', 'Year 9', 'Year 10', 'Year 11', 'Year 12']
 
@@ -137,12 +138,15 @@ export default function FreeTrialFormPage() {
         body: JSON.stringify(form),
       })
       if (res.ok) {
+        trackStep('trial/5-submitted')
         setStatus('sent')
         setStep(5)
       } else {
+        trackStep('trial/submit-failed')
         setStatus('error')
       }
     } catch {
+      trackStep('trial/submit-failed')
       setStatus('error')
     }
   }
@@ -234,6 +238,7 @@ export default function FreeTrialFormPage() {
                     key={year}
                     onClick={() => {
                       setForm(f => ({ ...f, year, subjects: [] }))
+                      trackStep('trial/1-year')
                       setStep(1)
                     }}
                     className={`rounded-2xl border py-4 text-sm font-semibold transition-all ${
@@ -293,7 +298,7 @@ export default function FreeTrialFormPage() {
                   Back
                 </button>
                 <button
-                  onClick={() => setStep(2)}
+                  onClick={() => { trackStep('trial/2-subjects'); setStep(2) }}
                   disabled={form.subjects.length === 0}
                   className="flex-1 bg-[#364466] text-white rounded-full py-3 text-sm font-semibold hover:opacity-85 transition disabled:opacity-30"
                 >
@@ -377,7 +382,7 @@ export default function FreeTrialFormPage() {
                   Back
                 </button>
                 <button
-                  onClick={() => setStep(3)}
+                  onClick={() => { trackStep('trial/3-availability'); setStep(3) }}
                   disabled={totalSlots === 0}
                   className="flex-1 bg-[#364466] text-white rounded-full py-3 text-sm font-semibold hover:opacity-85 transition disabled:opacity-30"
                 >
@@ -473,7 +478,7 @@ export default function FreeTrialFormPage() {
                   Back
                 </button>
                 <button
-                  onClick={() => setStep(4)}
+                  onClick={() => { trackStep('trial/4-student'); setStep(4) }}
                   disabled={!form.studentFirstName || !form.studentLastName}
                   className="flex-1 bg-[#364466] text-white rounded-full py-3 text-sm font-semibold hover:opacity-85 transition disabled:opacity-30"
                 >
