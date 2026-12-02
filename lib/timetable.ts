@@ -88,6 +88,17 @@ export const classes: ClassEntry[] = [
   { id: 'c-675', subject: 'English', subjectLabel: 'English', yearLevel: 9, title: 'Year 9 English', day: 'Sat', startMin: t(11, 0), endMin: t(12, 30), timeLabel: '11:00am – 12:30pm', price: 650 },
   { id: 'c-648', subject: 'English', subjectLabel: 'English', yearLevel: 10, title: 'Year 10 English', day: 'Thu', startMin: t(18, 0), endMin: t(19, 30), timeLabel: '6:00pm – 7:30pm', price: 650 },
   { id: 'c-649', subject: 'English', subjectLabel: 'English', yearLevel: 10, title: 'Year 10 English', day: 'Thu', startMin: t(19, 30), endMin: t(21, 0), timeLabel: '7:30pm – 9:00pm', price: 650 },
+
+  // ── Placeholder classes (website only) ──────────────────────────────────
+  // NOT in the portal. Added 2 Dec 2026 at Ryan's request as a one-off so the
+  // Year 7, Year 11 and Chemistry course pages have something on the timetable.
+  // Days and times are placeholders, on Friday so they can't clash with a real
+  // class; prices are the course-page prices. They exist only in this fallback
+  // snapshot: they disappear when the live portal fetch is switched on, and
+  // should be dropped when the snapshot is next regenerated.
+  { id: 'filler-y7-maths',      subject: 'Maths',   subjectLabel: 'Maths',     yearLevel: 7,  title: 'Year 7 Maths',      day: 'Fri', startMin: t(16, 30), endMin: t(18, 0), timeLabel: '4:30pm – 6:00pm', price: 600 },
+  { id: 'filler-y11-adv-maths', subject: 'Maths',   subjectLabel: 'Maths',     yearLevel: 11, title: 'Year 11 Adv Maths', level: 'Advanced', day: 'Fri', startMin: t(18, 0), endMin: t(20, 0), timeLabel: '6:00pm – 8:00pm', price: 880 },
+  { id: 'filler-y12-chemistry', subject: 'Science', subjectLabel: 'Chemistry', yearLevel: 12, title: 'Year 12 Chemistry', day: 'Fri', startMin: t(17, 30), endMin: t(20, 0), timeLabel: '5:30pm – 8:00pm', price: 1150 },
 ]
 
 /** Time range shown on the grid (11:00am – 8:00pm) */
