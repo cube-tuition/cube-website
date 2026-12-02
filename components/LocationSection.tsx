@@ -92,7 +92,7 @@ export default function LocationSection() {
                     Opening Hours
                   </h3>
                   <p className="text-gray-500">Mon – Fri: 4:00pm – 8:00pm</p>
-                  <p className="text-gray-500">Saturday: 11:00am – 6:00pm</p>
+                  <p className="text-gray-500">Saturday: 10:00am – 5:00pm</p>
                   <p className="text-gray-500">Sunday: Closed</p>
                 </div>
               </div>

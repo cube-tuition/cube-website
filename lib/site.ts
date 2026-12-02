@@ -35,5 +35,5 @@ export const openingHours = [
     opens: '16:00',
     closes: '20:00',
   },
-  { days: ['Saturday'], opens: '11:00', closes: '18:00' },
+  { days: ['Saturday'], opens: '10:00', closes: '17:00' },
 ] as const
