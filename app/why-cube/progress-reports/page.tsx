@@ -2,6 +2,7 @@ import Link from 'next/link'
 import WhyCubeHero from '@/components/WhyCubeHero'
 import CtaBanner from '@/components/CtaBanner'
 import ReportPreview from '@/components/ReportPreview'
+import PortalPreview from '@/components/PortalPreview'
 
 export const metadata = {
   title: 'Progress Reports & Analytics',
@@ -42,40 +43,6 @@ function AnalyticsMockup() {
               }}
             />
             <span className="text-[9px] text-[#364466]/40 font-medium">W{i + 1}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-function PortalMockup() {
-  const items = [
-    { icon: '📄', label: 'Term 2 Report', sub: 'Ready to download', tag: 'New', tagColor: 'bg-[#DEE7FF] text-[#325099]' },
-    { icon: '📝', label: 'Week 8 Homework', sub: 'Due this Saturday', tag: 'Due', tagColor: 'bg-[#FEF3C7] text-[#92400E]' },
-    { icon: '📚', label: 'Maths Workbook Ch.6', sub: 'Uploaded by Mr. Chen', tag: 'Resource', tagColor: 'bg-[#F4F4F4] text-[#364466]' },
-    { icon: '🗓️', label: 'Next Class', sub: 'Thursday 5:30 PM', tag: 'Upcoming', tagColor: 'bg-[#EEF2FF] text-[#325099]' },
-  ]
-  return (
-    <div className="bg-white rounded-2xl border border-[#DEE7FF] p-6 shadow-sm w-full">
-      <div className="flex items-center gap-3 mb-5">
-        <div className="w-8 h-8 rounded-full bg-[#364466] flex items-center justify-center text-white text-xs font-bold">JS</div>
-        <div>
-          <p className="text-sm font-semibold text-[#364466]">Welcome back, Jamie</p>
-          <p className="text-xs text-[#325099]/60">Year 11 · Maths Advanced</p>
-        </div>
-      </div>
-      <div className="space-y-2">
-        {items.map((item) => (
-          <div key={item.label} className="flex items-center gap-3 bg-[#F8FAFF] rounded-xl px-4 py-3 border border-[#DEE7FF]">
-            <span className="text-base">{item.icon}</span>
-            <div className="flex-1 min-w-0">
-              <p className="text-xs font-semibold text-[#364466] truncate">{item.label}</p>
-              <p className="text-[10px] text-[#364466]/50">{item.sub}</p>
-            </div>
-            <span className={`text-[9px] font-semibold px-2 py-0.5 rounded-full ${item.tagColor}`}>
-              {item.tag}
-            </span>
           </div>
         ))}
       </div>
@@ -208,7 +175,7 @@ export default function ProgressReportsPage() {
               </ul>
             </div>
             <div className="md:pl-8">
-              <PortalMockup />
+              <PortalPreview />
             </div>
           </div>
         </div>
