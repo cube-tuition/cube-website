@@ -4,3 +4,87 @@ html,
 body {
   font-family: Avenir, "Avenir Next", Arial, sans-serif;
 }
+/* ── Call-to-action buttons ──────────────────────────────────────────────────
+   Shared hover behaviour for the pill buttons ("Begin my trial", "Contact us",
+   …). On hover the button lifts, its shadow deepens, an arrow slides in beside
+   the label, and primary buttons get a single light sweep. Pressing it settles
+   it back down. Applied with `cta cta-primary` / `cta cta-secondary`, with the
+   label wrapped in `.cta-label`. */
+.cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 220ms cubic-bezier(.22, .61, .36, 1),
+    box-shadow 220ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+.cta-label {
+  position: relative;
+  display: inline-block;
+  transition: transform 220ms cubic-bezier(.22, .61, .36, 1);
+}
+.cta-label::after {
+  content: '→';
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  margin-left: 0.45em;
+  letter-spacing: 0;
+  opacity: 0;
+  transform: translate(-0.5em, -50%);
+  transition: opacity 180ms ease, transform 220ms cubic-bezier(.22, .61, .36, 1);
+}
+/* The light sweep on primary buttons */
+.cta-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .24) 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.cta:focus-visible {
+  outline: 2px solid #325099;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .cta:hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
+  .cta-primary:hover:not(:disabled) {
+    background-color: #2F3D5C;
+    box-shadow: 0 12px 24px -10px rgba(47, 61, 92, .6);
+  }
+  .cta-secondary:hover:not(:disabled) {
+    background-color: #fff;
+    border-color: #BACBFF;
+    box-shadow: 0 10px 20px -12px rgba(47, 61, 92, .45);
+  }
+  .cta:hover:not(:disabled) .cta-label {
+    transform: translateX(-0.55em);
+  }
+  .cta:hover:not(:disabled) .cta-label::after {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+  .cta-primary:hover:not(:disabled)::before {
+    transform: translateX(120%);
+    transition: transform 700ms ease;
+  }
+}
+.cta:active:not(:disabled) {
+  transform: translateY(0) scale(.98);
+  transition-duration: 80ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta, .cta-label, .cta-label::after { transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, opacity 180ms ease; }
+  .cta:hover:not(:disabled), .cta:active:not(:disabled) { transform: none; }
+  .cta:hover:not(:disabled) .cta-label { transform: none; }
+  .cta-label::after { display: none; }
+  .cta-primary::before { display: none; }
+}

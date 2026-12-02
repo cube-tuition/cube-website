@@ -132,9 +132,9 @@ export default function FreeTrialPage() {
           <div className="flex justify-center">
             <Link
               href="/free-trial-form"
-              className="bg-[#364466] text-white px-10 py-4 rounded-full font-semibold tracking-[0.08em] text-sm hover:opacity-90 transition w-full sm:w-auto text-center"
+              className="bg-[#364466] text-white px-10 py-4 rounded-full font-semibold tracking-[0.08em] text-sm w-full sm:w-auto text-center cta cta-primary"
             >
-              Begin my trial
+              <span className="cta-label">Begin my trial</span>
             </Link>
           </div>
 

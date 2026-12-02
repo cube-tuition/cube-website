@@ -115,9 +115,9 @@ export default function ContactPage() {
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="bg-[#364466] text-white rounded-full py-4 font-semibold tracking-[0.08em] text-sm hover:opacity-85 transition disabled:opacity-50 mt-2"
+                className="bg-[#364466] text-white rounded-full py-4 font-semibold tracking-[0.08em] text-sm disabled:opacity-50 mt-2 cta cta-primary"
               >
-                {status === 'sending' ? 'Sending...' : 'Send message'}
+                <span className="cta-label">{status === 'sending' ? 'Sending...' : 'Send message'}</span>
               </button>
             </form>
           )}

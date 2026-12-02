@@ -568,15 +568,15 @@ function DetailModal({ entry, onClose }: { entry: ClassEntry; onClose: () => voi
           <div className="flex flex-col sm:flex-row gap-2.5">
             <Link
               href="/free-trial"
-              className="flex-1 text-center bg-[#364466] text-white px-5 py-3 rounded-full text-sm font-semibold tracking-[0.12em] hover:opacity-90 transition"
+              className="flex-1 text-center bg-[#364466] text-white px-5 py-3 rounded-full text-sm font-semibold tracking-[0.12em] cta cta-primary"
             >
-              Book free trial
+              <span className="cta-label">Book free trial</span>
             </Link>
             <Link
               href={`/contact?class=${encodeURIComponent(entry.title)}`}
-              className="flex-1 text-center bg-white border border-[#DEE7FF] text-[#364466] px-5 py-3 rounded-full text-sm font-semibold tracking-[0.12em] hover:bg-[#F8FAFF] hover:border-[#BACBFF] transition"
+              className="flex-1 text-center bg-white border border-[#DEE7FF] text-[#364466] px-5 py-3 rounded-full text-sm font-semibold tracking-[0.12em] cta cta-secondary"
             >
-              Enrol
+              <span className="cta-label">Enrol</span>
             </Link>
           </div>
         </div>

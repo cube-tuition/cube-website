@@ -30,16 +30,16 @@ export default function CtaBanner() {
         <div className="flex flex-col sm:flex-row gap-3">
           <Link
             href="/free-trial"
-            className="bg-[#39496B] text-white px-8 py-3.5 rounded-full font-semibold tracking-[0.12em] text-xs md:text-sm text-center hover:opacity-90 transition shadow-sm"
+            className="bg-[#39496B] text-white px-8 py-3.5 rounded-full font-semibold tracking-[0.12em] text-xs md:text-sm text-center shadow-sm cta cta-primary"
           >
-            Begin my trial
+            <span className="cta-label">Begin my trial</span>
           </Link>
 
           <Link
             href="/contact"
-            className="bg-white text-[#39496B] px-8 py-3.5 rounded-full font-semibold tracking-[0.12em] text-xs md:text-sm text-center border border-white hover:bg-[#F8FAFF] transition shadow-sm"
+            className="bg-white text-[#39496B] px-8 py-3.5 rounded-full font-semibold tracking-[0.12em] text-xs md:text-sm text-center border border-white shadow-sm cta cta-secondary"
           >
-            Contact us
+            <span className="cta-label">Contact us</span>
           </Link>
         </div>
       </div>

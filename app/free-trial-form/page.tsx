@@ -638,9 +638,9 @@ export default function FreeTrialFormPage() {
               </div>
               <Link
                 href="/"
-                className="inline-block bg-[#364466] text-white px-10 py-3 rounded-full text-sm font-semibold hover:opacity-85 transition"
+                className="inline-block bg-[#364466] text-white px-10 py-3 rounded-full text-sm font-semibold cta cta-primary"
               >
-                Back to home
+                <span className="cta-label">Back to home</span>
               </Link>
             </div>
           )}

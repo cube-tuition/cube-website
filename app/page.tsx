@@ -50,15 +50,15 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row gap-3 mb-10">
             <Link
               href="/free-trial"
-              className="inline-flex items-center justify-center bg-[#39496B] text-white px-8 py-4 rounded-full text-sm md:text-base font-semibold tracking-[0.12em] hover:opacity-90 transition shadow-md"
+              className="inline-flex items-center justify-center bg-[#39496B] text-white px-8 py-4 rounded-full text-sm md:text-base font-semibold tracking-[0.12em] shadow-md cta cta-primary"
             >
-              Begin my trial
+              <span className="cta-label">Begin my trial</span>
             </Link>
             <Link
               href="/timetable"
-              className="inline-flex items-center justify-center bg-white/80 text-[#39496B] px-8 py-4 rounded-full text-sm md:text-base font-semibold tracking-[0.12em] border border-[#DEE7FF] hover:bg-white transition backdrop-blur-sm"
+              className="inline-flex items-center justify-center bg-white/80 text-[#39496B] px-8 py-4 rounded-full text-sm md:text-base font-semibold tracking-[0.12em] border border-[#DEE7FF] backdrop-blur-sm cta cta-secondary"
             >
-              See timetable
+              <span className="cta-label">See timetable</span>
             </Link>
           </div>
 

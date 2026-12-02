@@ -91,9 +91,9 @@ export default function Navbar() {
 
           <Link
             href="/free-trial"
-            className="bg-[#39496B] text-white px-6 py-2.5 rounded-full text-base font-semibold hover:opacity-90 transition"
+            className="bg-[#39496B] text-white px-6 py-2.5 rounded-full text-base font-semibold cta cta-primary"
           >
-            Free Trial
+            <span className="cta-label">Free Trial</span>
           </Link>
         </div>
 
