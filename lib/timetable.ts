@@ -91,13 +91,15 @@ export const classes: ClassEntry[] = [
 
   // ── Placeholder classes (website only) ──────────────────────────────────
   // NOT in the portal. Added 2 Dec 2026 at Ryan's request as a one-off so the
-  // Year 7, Year 11 and Chemistry course pages have something on the timetable.
+  // Year 7, Year 11 and Chemistry course pages have something on the timetable
+  // (Year 11 Chemistry added the same day).
   // Days and times are placeholders, on Friday so they can't clash with a real
   // class; prices are the course-page prices. They exist only in this fallback
   // snapshot: they disappear when the live portal fetch is switched on, and
   // should be dropped when the snapshot is next regenerated.
   { id: 'filler-y7-maths',      subject: 'Maths',   subjectLabel: 'Maths',     yearLevel: 7,  title: 'Year 7 Maths',      day: 'Fri', startMin: t(16, 30), endMin: t(18, 0), timeLabel: '4:30pm – 6:00pm', price: 600 },
   { id: 'filler-y11-adv-maths', subject: 'Maths',   subjectLabel: 'Maths',     yearLevel: 11, title: 'Year 11 Adv Maths', level: 'Advanced', day: 'Fri', startMin: t(18, 0), endMin: t(20, 0), timeLabel: '6:00pm – 8:00pm', price: 880 },
+  { id: 'filler-y11-chemistry', subject: 'Science', subjectLabel: 'Chemistry', yearLevel: 11, title: 'Year 11 Chemistry', day: 'Fri', startMin: t(16, 0), endMin: t(18, 0), timeLabel: '4:00pm – 6:00pm', price: 880 },
   { id: 'filler-y12-chemistry', subject: 'Science', subjectLabel: 'Chemistry', yearLevel: 12, title: 'Year 12 Chemistry', day: 'Fri', startMin: t(17, 30), endMin: t(20, 0), timeLabel: '5:30pm – 8:00pm', price: 1150 },
 ]
 
