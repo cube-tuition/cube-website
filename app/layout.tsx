@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { Inter, Outfit } from 'next/font/google'
 import './globals.css'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
@@ -7,9 +6,6 @@ import VisitBeacon from '@/components/VisitBeacon'
 import JsonLd from '@/components/JsonLd'
 import { SITE_URL, business } from '@/lib/site'
 import { organizationSchema } from '@/lib/structured-data'
-
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
-const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit' })
 
 const DESCRIPTION =
   'Small-group Maths, English and Science tutoring for Years 5–12 in Chatswood. Classes capped at 7, custom workbooks, progress tracking and free exam help drop-ins included.'
