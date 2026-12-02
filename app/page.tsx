@@ -42,7 +42,7 @@ export default function Home() {
           {/* Subtitle */}
           <p className="text-lg md:text-xl text-[#2A2035]/70 max-w-xl leading-relaxed mb-10">
             Tutoring built around every student — expert tutors, structured
-            resources, and progress reports that show real improvement every
+            resources, and progress tracking that shows real improvement every
             term.
           </p>
 
