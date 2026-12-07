@@ -1,0 +1,132 @@
+// Holiday courses, as the directors switch them on in the portal
+// (Monitoring › Website). The portal's public feed lists only the courses that
+// are switched on, for holiday periods that have not finished; with none on it
+// returns no periods and the site shows no holiday section at all.
+
+export type HolidayCourse = {
+  id: number
+  /** "Year 9/10 Maths Summer Course" */
+  name: string
+  years: number[]
+  /** "Maths", "English", "Chemistry" … or "" */
+  subject: string
+  /** The days it runs, "YYYY-MM-DD", in order. Empty until its dates are set. */
+  dates: string[]
+  /** Session time, "09:00" / "11:00". Empty when not set. */
+  start: string
+  end: string
+  sessions: number
+  /** Total teaching hours, or null when a time is missing. */
+  hours: number | null
+  /** Whole-course fee in AUD, or null when none is set. */
+  price: number | null
+}
+
+export type HolidayPeriod = {
+  id: string
+  /** "2026/27 Summer Holidays" */
+  name: string
+  start: string
+  end: string
+  courses: HolidayCourse[]
+}
+
+const PORTAL_URL = process.env.PORTAL_URL ?? 'https://portal.cubetuition.com.au'
+const ISO = /^\d{4}-\d{2}-\d{2}$/
+const HHMM = /^\d{2}:\d{2}$/
+const str = (v: unknown) => (typeof v === 'string' ? v : '')
+const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : null)
+
+// The feed is another system's answer: keep only what has the shape we print.
+function readCourse(v: unknown): HolidayCourse | null {
+  if (!v || typeof v !== 'object') return null
+  const c = v as Record<string, unknown>
+  const id = num(c.id), name = str(c.name).trim()
+  if (id == null || !name) return null
+  return {
+    id, name,
+    years: Array.isArray(c.years) ? c.years.filter((y): y is number => typeof y === 'number') : [],
+    subject: str(c.subject),
+    dates: Array.isArray(c.dates) ? c.dates.filter((d): d is string => typeof d === 'string' && ISO.test(d)) : [],
+    start: HHMM.test(str(c.start)) ? str(c.start) : '',
+    end: HHMM.test(str(c.end)) ? str(c.end) : '',
+    sessions: num(c.sessions) ?? 0,
+    hours: num(c.hours),
+    price: num(c.price),
+  }
+}
+
+function readPeriod(v: unknown): HolidayPeriod | null {
+  if (!v || typeof v !== 'object') return null
+  const p = v as Record<string, unknown>
+  const courses = Array.isArray(p.courses) ? p.courses.map(readCourse).filter((c): c is HolidayCourse => c !== null) : []
+  if (!courses.length) return null
+  return {
+    id: str(p.id), name: str(p.name).trim() || 'Holiday courses',
+    start: ISO.test(str(p.start)) ? str(p.start) : '', end: ISO.test(str(p.end)) ? str(p.end) : '',
+    courses,
+  }
+}
+
+/**
+ * The holiday courses to list, period by period. Empty when none is switched
+ * on, or when the portal cannot be reached: the section then simply does not
+ * render, and the page is unaffected. Re-read every five minutes.
+ */
+export async function fetchHolidayCourses(): Promise<HolidayPeriod[]> {
+  try {
+    const res = await fetch(`${PORTAL_URL}/api/website/holiday-courses`, { next: { revalidate: 300 } })
+    if (!res.ok) return []
+    const body = (await res.json()) as { periods?: unknown }
+    if (!Array.isArray(body?.periods)) return []
+    return body.periods.map(readPeriod).filter((p): p is HolidayPeriod => p !== null)
+  } catch {
+    return []
+  }
+}
+
+// ── How a course reads ───────────────────────────────────────────────────────
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+const utc = (iso: string) => new Date(`${iso}T00:00:00Z`)
+const dayLabel = (iso: string) => { const d = utc(iso); return `${DAYS[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}` }
+
+/** "18–23 January 2027" · "29 Jun – 10 Jul 2026" */
+export function rangeLabel(start: string, end: string): string {
+  if (!start || !end) return ''
+  const a = utc(start), b = utc(end)
+  const long = b.toLocaleDateString('en-AU', { month: 'long', timeZone: 'UTC' })
+  if (a.getUTCMonth() === b.getUTCMonth() && a.getUTCFullYear() === b.getUTCFullYear()) {
+    return start === end ? `${a.getUTCDate()} ${long} ${b.getUTCFullYear()}` : `${a.getUTCDate()}–${b.getUTCDate()} ${long} ${b.getUTCFullYear()}`
+  }
+  return `${a.getUTCDate()} ${MONTHS[a.getUTCMonth()]} – ${b.getUTCDate()} ${MONTHS[b.getUTCMonth()]} ${b.getUTCFullYear()}`
+}
+
+// Are the dates one unbroken run of days? Then "Mon 18 to Sat 23 Jan" says it all.
+const consecutive = (dates: string[]) => dates.every((d, i) => i === 0 || utc(d).getTime() - utc(dates[i - 1]).getTime() === 86400000)
+
+/** "Mon 18 Jan to Sat 23 Jan" · "Mon 18 Jan, Wed 20 Jan, Fri 22 Jan" · "Dates to be announced" */
+export function datesLabel(dates: string[]): string {
+  if (!dates.length) return 'Dates to be announced'
+  if (dates.length === 1) return dayLabel(dates[0])
+  if (consecutive(dates) || dates.length > 4) return `${dayLabel(dates[0])} to ${dayLabel(dates[dates.length - 1])}`
+  return dates.map(dayLabel).join(', ')
+}
+
+const clock = (t: string) => {
+  const [h, m] = t.split(':').map(Number)
+  return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')}${h < 12 ? 'am' : 'pm'}`
+}
+/** "9:00am – 11:00am", or "" when the time is not set. */
+export const timeLabel = (c: HolidayCourse) => (c.start && c.end ? `${clock(c.start)} – ${clock(c.end)}` : '')
+
+/** "6 sessions · 12 hours" */
+export function lengthLabel(c: HolidayCourse): string {
+  const parts: string[] = []
+  if (c.sessions) parts.push(`${c.sessions} ${c.sessions === 1 ? 'session' : 'sessions'}`)
+  if (c.hours) parts.push(`${c.hours} ${c.hours === 1 ? 'hour' : 'hours'}`)
+  return parts.join(' · ')
+}
+
+/** "$480", or "" when no fee is set. */
+export const priceLabel = (c: HolidayCourse) => (c.price != null ? `$${c.price.toLocaleString('en-AU', { maximumFractionDigits: 2 })}` : '')
