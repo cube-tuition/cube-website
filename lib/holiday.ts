@@ -1,7 +1,8 @@
 // Holiday courses, as the directors switch them on in the portal
 // (Monitoring › Website). The portal's public feed lists only the courses that
-// are switched on, for holiday periods that have not finished; with none on it
-// returns no periods and the site shows no holiday section at all.
+// are switched on, for holiday periods that have not finished, with what the
+// directors wrote about each. They are listed on /courses/summer-holiday-intensive;
+// with none on, that page says the courses are coming soon.
 
 export type HolidayCourse = {
   id: number
@@ -20,6 +21,10 @@ export type HolidayCourse = {
   hours: number | null
   /** Whole-course fee in AUD, or null when none is set. */
   price: number | null
+  /** A sentence or two the directors wrote for families, or "". */
+  summary: string
+  /** What the course covers, one topic each. Empty until written. */
+  topics: string[]
 }
 
 export type HolidayPeriod = {
@@ -53,6 +58,8 @@ function readCourse(v: unknown): HolidayCourse | null {
     sessions: num(c.sessions) ?? 0,
     hours: num(c.hours),
     price: num(c.price),
+    summary: str(c.summary).trim(),
+    topics: Array.isArray(c.topics) ? c.topics.filter((t): t is string => typeof t === 'string' && t.trim() !== '').map((t) => t.trim()) : [],
   }
 }
 
@@ -103,7 +110,7 @@ export function rangeLabel(start: string, end: string): string {
 }
 
 // Are the dates one unbroken run of days? Then "Mon 18 to Sat 23 Jan" says it all.
-const consecutive = (dates: string[]) => dates.every((d, i) => i === 0 || utc(d).getTime() - utc(dates[i - 1]).getTime() === 86400000)
+export const consecutive = (dates: string[]) => dates.every((d, i) => i === 0 || utc(d).getTime() - utc(dates[i - 1]).getTime() === 86400000)
 
 /** "Mon 18 Jan to Sat 23 Jan" · "Mon 18 Jan, Wed 20 Jan, Fri 22 Jan" · "Dates to be announced" */
 export function datesLabel(dates: string[]): string {
@@ -126,6 +133,16 @@ export function lengthLabel(c: HolidayCourse): string {
   if (c.sessions) parts.push(`${c.sessions} ${c.sessions === 1 ? 'session' : 'sessions'}`)
   if (c.hours) parts.push(`${c.hours} ${c.hours === 1 ? 'hour' : 'hours'}`)
   return parts.join(' · ')
+}
+
+/** Each day the course runs: ["Mon 18 Jan", "Tue 19 Jan", …]. */
+export const dayLabels = (dates: string[]) => dates.map(dayLabel)
+
+/** "$80 a session", or "" when there is no fee or no sessions. */
+export function perSessionLabel(c: HolidayCourse): string {
+  if (c.price == null || !c.sessions) return ''
+  const each = Math.round((c.price / c.sessions) * 100) / 100
+  return `$${each.toLocaleString('en-AU', { minimumFractionDigits: each % 1 ? 2 : 0, maximumFractionDigits: 2 })} a session`
 }
 
 /** "$480", or "" when no fee is set. */

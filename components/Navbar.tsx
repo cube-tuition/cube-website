@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 
 const years = ['5', '6', '7', '8', '9', '10', '11', '12']
+const HOLIDAY = { href: '/courses/summer-holiday-intensive', label: 'Summer Holiday Intensive Program' }
 
 export default function Navbar() {
   const [coursesOpen, setCoursesOpen] = useState(false)
@@ -64,7 +65,7 @@ export default function Navbar() {
             </button>
 
             {coursesOpen && (
-              <div className="absolute top-9 left-1/2 -translate-x-1/2 w-52 bg-white rounded-2xl shadow-lg border border-gray-100 p-3">
+              <div className="absolute top-9 left-1/2 -translate-x-1/2 w-60 bg-white rounded-2xl shadow-lg border border-gray-100 p-3">
                 <div className="flex flex-col gap-1">
                   {years.map((year) => (
                     <Link
@@ -76,6 +77,13 @@ export default function Navbar() {
                       Year {year}
                     </Link>
                   ))}
+                  <Link
+                    href={HOLIDAY.href}
+                    onClick={() => setCoursesOpen(false)}
+                    className="text-left text-sm px-4 py-2.5 mt-1 pt-3 rounded-xl border-t border-gray-100 font-semibold text-[#325099] hover:bg-[#DDE7FF] hover:text-[#062E63] transition"
+                  >
+                    {HOLIDAY.label}
+                  </Link>
                 </div>
               </div>
             )}
@@ -131,6 +139,13 @@ export default function Navbar() {
                   </Link>
                 ))}
               </div>
+              <Link
+                href={HOLIDAY.href}
+                onClick={() => setMobileOpen(false)}
+                className="block text-center bg-[#DDE7FF] text-[#062E63] font-semibold rounded-xl py-2.5 mt-2 hover:bg-[#BACBFF] transition"
+              >
+                {HOLIDAY.label}
+              </Link>
             </div>
 
             <Link href="/timetable" onClick={() => setMobileOpen(false)}>

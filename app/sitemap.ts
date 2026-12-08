@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
       changeFrequency: 'monthly' as const,
     })),
+    { path: '/courses/summer-holiday-intensive', priority: 0.8, changeFrequency: 'weekly' },
 
     { path: '/why-cube/small-classes',    priority: 0.6, changeFrequency: 'yearly' },
     { path: '/why-cube/resources',        priority: 0.6, changeFrequency: 'yearly' },

@@ -70,6 +70,12 @@ export default function Footer() {
                     Year {year}
                   </Link>
                 ))}
+                <Link
+                  href="/courses/summer-holiday-intensive"
+                  className="col-span-2 text-[#DCE5FF]/80 hover:text-white transition"
+                >
+                  Summer Holiday Intensive
+                </Link>
               </div>
             </div>
 

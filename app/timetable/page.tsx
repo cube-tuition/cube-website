@@ -1,5 +1,4 @@
 import TimetableView from '@/components/TimetableView'
-import HolidayCourses from '@/components/HolidayCourses'
 import { fetchTimetable } from '@/lib/timetable'
 
 export const metadata = {
@@ -75,8 +74,6 @@ export default async function TimetablePage() {
         <TimetableView classes={classes} />
       </section>
 
-      {/* Holiday courses — only the ones switched on in the portal; nothing when none is */}
-      <HolidayCourses />
     </main>
   )
 }

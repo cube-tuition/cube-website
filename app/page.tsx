@@ -3,7 +3,6 @@ import CtaBanner from '@/components/CtaBanner'
 import LocationSection from '@/components/LocationSection'
 // import TestimonialSection from '@/components/TestimonialSection' // disabled — re-enable when ready
 import Differentiators from '@/components/Differentiators'
-import HolidayCourses from '@/components/HolidayCourses'
 
 export default function Home() {
   return (
@@ -79,8 +78,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Holiday courses — only the ones switched on in the portal; nothing when none is */}
-      <HolidayCourses />
 
       {/* Why CUBE — 4 differentiators */}
       <Differentiators />
