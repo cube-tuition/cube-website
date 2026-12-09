@@ -1,8 +1,10 @@
 // Holiday courses, as the directors switch them on in the portal
 // (Monitoring › Website). The portal's public feed lists only the courses that
 // are switched on, for holiday periods that have not finished, with what the
-// directors wrote about each. They are listed on /courses/summer-holiday-intensive;
-// with none on, that page says the courses are coming soon.
+// directors wrote about each. They are listed on /courses/summer-holiday-intensive,
+// each card opening the course's own page there (/courses/summer-holiday-intensive/<id>-<name>)
+// with every lesson, the discounts and an Enrol button to the portal's form.
+// With none on, the page says the courses are coming soon.
 
 export type HolidayCourse = {
   id: number
@@ -25,7 +27,14 @@ export type HolidayCourse = {
   summary: string
   /** What the course covers, one topic each. Empty until written. */
   topics: string[]
+  /** Each lesson, by number: lessons[0] goes with dates[0]. A lesson may be blank. */
+  lessons: HolidayLesson[]
+  /** Discount options the directors offer for this course. */
+  discounts: HolidayDiscount[]
 }
+
+export type HolidayLesson = { title: string; points: string[] }
+export type HolidayDiscount = { name: string; detail: string }
 
 export type HolidayPeriod = {
   id: string
@@ -59,8 +68,27 @@ function readCourse(v: unknown): HolidayCourse | null {
     hours: num(c.hours),
     price: num(c.price),
     summary: str(c.summary).trim(),
-    topics: Array.isArray(c.topics) ? c.topics.filter((t): t is string => typeof t === 'string' && t.trim() !== '').map((t) => t.trim()) : [],
+    topics: strings(c.topics),
+    lessons: Array.isArray(c.lessons) ? c.lessons.map(readLesson) : [],
+    discounts: Array.isArray(c.discounts)
+      ? c.discounts.map(readDiscount).filter((d): d is HolidayDiscount => d !== null)
+      : [],
   }
+}
+
+const strings = (v: unknown) =>
+  Array.isArray(v) ? v.filter((t): t is string => typeof t === 'string' && t.trim() !== '').map((t) => t.trim()) : []
+
+function readLesson(v: unknown): HolidayLesson {
+  const l = v && typeof v === 'object' ? (v as Record<string, unknown>) : {}
+  return { title: str(l.title).trim(), points: strings(l.points) }
+}
+
+function readDiscount(v: unknown): HolidayDiscount | null {
+  if (!v || typeof v !== 'object') return null
+  const d = v as Record<string, unknown>
+  const name = str(d.name).trim(), detail = str(d.detail).trim()
+  return name || detail ? { name, detail } : null
 }
 
 function readPeriod(v: unknown): HolidayPeriod | null {
@@ -73,6 +101,33 @@ function readPeriod(v: unknown): HolidayPeriod | null {
     start: ISO.test(str(p.start)) ? str(p.start) : '', end: ISO.test(str(p.end)) ? str(p.end) : '',
     courses,
   }
+}
+
+/** The page listing every course, and each course's own page under it. */
+export const HOLIDAY_PATH = '/courses/summer-holiday-intensive'
+
+/** "/courses/summer-holiday-intensive/691-year-9-10-maths-summer-course" (the portal links here too). */
+export function coursePath(c: Pick<HolidayCourse, 'id' | 'name'>): string {
+  const slug = c.name.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80)
+  return `${HOLIDAY_PATH}/${c.id}${slug ? `-${slug}` : ''}`
+}
+
+/** The course id at the front of a course page's address, or null. */
+export const courseIdFrom = (slug: string) => {
+  const m = /^(\d+)(?:-|$)/.exec(slug)
+  return m ? Number(m[1]) : null
+}
+
+/** The portal's enrolment form for a course: requests land on the course's page in the portal. */
+export const enrolUrl = (id: number) => `${PORTAL_URL}/holiday-enrol/${id}`
+
+/** A course of a listed period, with its period, or null when it is not listed. */
+export async function fetchHolidayCourse(id: number): Promise<{ course: HolidayCourse; period: HolidayPeriod } | null> {
+  for (const period of await fetchHolidayCourses()) {
+    const course = period.courses.find((c) => c.id === id)
+    if (course) return { course, period }
+  }
+  return null
 }
 
 /**

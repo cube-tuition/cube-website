@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
 import HolidayCourses from '@/components/HolidayCourses'
 import JsonLd from '@/components/JsonLd'
-import { fetchHolidayCourses } from '@/lib/holiday'
+import { coursePath, fetchHolidayCourses } from '@/lib/holiday'
 import { SITE_URL, business } from '@/lib/site'
 import { ORGANIZATION_ID } from '@/lib/structured-data'
 
 // Summer Holiday Intensive Program — every holiday course the directors have
 // switched on in the portal (Monitoring › Website), re-read every five minutes
-// (lib/holiday). Reached from the Courses menu.
+// (lib/holiday). Reached from the Courses menu. Each card opens the course's
+// own page ([course]/page.tsx).
 
 export const revalidate = 300
 
@@ -38,9 +39,9 @@ export default async function SummerHolidayIntensivePage() {
         '@type': 'Course',
         name: c.name,
         description: c.summary || `${c.name} at ${business.name} in ${business.suburb}.`,
-        url,
+        url: `${SITE_URL}${coursePath(c)}`,
         provider: { '@id': ORGANIZATION_ID },
-        ...(c.price != null ? { offers: { '@type': 'Offer', price: c.price, priceCurrency: 'AUD', category: 'Paid', url } } : {}),
+        ...(c.price != null ? { offers: { '@type': 'Offer', price: c.price, priceCurrency: 'AUD', category: 'Paid', url: `${SITE_URL}${coursePath(c)}` } } : {}),
         ...(c.dates.length ? {
           hasCourseInstance: {
             '@type': 'CourseInstance',

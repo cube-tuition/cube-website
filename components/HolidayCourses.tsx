@@ -2,13 +2,15 @@ import Link from 'next/link'
 import { business } from '@/lib/site'
 import {
   type HolidayCourse, type HolidayPeriod,
-  rangeLabel, datesLabel, dayLabels, consecutive, timeLabel, lengthLabel, priceLabel, perSessionLabel,
+  rangeLabel, datesLabel, dayLabels, consecutive, timeLabel, lengthLabel, priceLabel, perSessionLabel, coursePath,
 } from '@/lib/holiday'
 
 // The courses of the Summer Holiday Intensive Program page, as the directors
-// switch them on in the portal (Monitoring › Website), each with everything a
-// family needs to decide: dates, every session day, time, length, price and
-// what it covers. With none switched on, the page says they are coming soon.
+// switch them on in the portal (Monitoring › Website), each card with the
+// essentials (dates, time, length, price, overview and topics) and opening the
+// course's own page (app/courses/summer-holiday-intensive/[course]) with every
+// lesson, the discounts and the Enrol button. With none switched on, the page
+// says they are coming soon.
 
 const SUBJECT_TONE: Record<string, { bg: string; fg: string }> = {
   Maths: { bg: '#DEE7FF', fg: '#062E63' },
@@ -18,9 +20,9 @@ const SUBJECT_TONE: Record<string, { bg: string; fg: string }> = {
   Physics: { bg: '#FEF3C7', fg: '#92400E' },
   Biology: { bg: '#D1FAE5', fg: '#065F46' },
 }
-const toneFor = (subject: string) => SUBJECT_TONE[subject] ?? { bg: '#EEF4FF', fg: '#325099' }
+export const toneFor = (subject: string) => SUBJECT_TONE[subject] ?? { bg: '#EEF4FF', fg: '#325099' }
 
-function Detail({ label, children }: { label: string; children: React.ReactNode }) {
+export function Detail({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
       <dt className="text-[10px] tracking-[0.18em] uppercase font-semibold text-[#325099]/70 mb-1">{label}</dt>
@@ -34,7 +36,9 @@ function CourseCard({ course }: { course: HolidayCourse }) {
   const time = timeLabel(course), length = lengthLabel(course), price = priceLabel(course), each = perSessionLabel(course)
   const days = dayLabels(course.dates)
   return (
-    <li className="flex flex-col rounded-3xl border border-[#DEE7FF] bg-white p-6 md:p-8 shadow-[0_1px_0_rgba(6,46,99,0.04)]">
+    <li className="flex">
+      <Link href={coursePath(course)}
+        className="group flex flex-col w-full rounded-3xl border border-[#DEE7FF] bg-white p-6 md:p-8 shadow-[0_1px_0_rgba(6,46,99,0.04)] transition hover:border-[#325099]/50 hover:shadow-[0_8px_30px_rgba(6,46,99,0.08)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#325099]">
       {course.subject && (
         <span
           className="self-start text-[10px] tracking-[0.18em] uppercase font-semibold px-3 py-1 rounded-full mb-4"
@@ -43,7 +47,7 @@ function CourseCard({ course }: { course: HolidayCourse }) {
           {course.subject}
         </span>
       )}
-      <h3 className="text-xl md:text-2xl font-semibold text-[#2A2035] leading-snug" style={{ fontFamily: 'var(--font-outfit)' }}>
+      <h3 className="text-xl md:text-2xl font-semibold text-[#2A2035] leading-snug group-hover:text-[#062E63]" style={{ fontFamily: 'var(--font-outfit)' }}>
         {course.name}
       </h3>
       {course.summary && <p className="text-sm md:text-base text-[#364466] leading-relaxed mt-3">{course.summary}</p>}
@@ -52,12 +56,13 @@ function CourseCard({ course }: { course: HolidayCourse }) {
         <div className="mt-6">
           <p className="text-[10px] tracking-[0.18em] uppercase font-semibold text-[#325099]/70 mb-3">What we’ll cover</p>
           <ul className="space-y-2">
-            {course.topics.map((t) => (
+            {course.topics.slice(0, 5).map((t) => (
               <li key={t} className="flex gap-2.5 text-sm text-[#2A2035] leading-snug">
                 <span className="text-[#325099] mt-px" aria-hidden>✓</span>
                 <span>{t}</span>
               </li>
             ))}
+            {course.topics.length > 5 && <li className="text-sm text-[#364466]/70 pl-6">and {course.topics.length - 5} more</li>}
           </ul>
         </div>
       )}
@@ -92,7 +97,12 @@ function CourseCard({ course }: { course: HolidayCourse }) {
             <span className="text-sm text-[#364466]/80">Fee to be announced</span>
           )}
         </div>
+        <p className="mt-4 flex items-center justify-between text-sm font-semibold text-[#325099]">
+          <span>{course.lessons.some((l) => l.title || l.points.length) ? 'See each lesson, discounts and enrol' : 'More details and enrol'}</span>
+          <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+        </p>
       </div>
+      </Link>
     </li>
   )
 }
@@ -131,20 +141,6 @@ export default function HolidayCourses({ periods }: { periods: HolidayPeriod[] }
             </ul>
           </div>
         ))}
-
-        <div className="rounded-3xl bg-[#062E63] text-white px-6 py-10 md:px-12 md:py-12 md:flex md:items-center md:justify-between gap-8">
-          <div className="max-w-xl">
-            <h2 className="text-2xl md:text-3xl font-semibold mb-2" style={{ fontFamily: 'var(--font-outfit)' }}>Booking a place</h2>
-            <p className="text-sm md:text-base text-[#DCE5FF]/85 leading-relaxed">
-              Places are limited so every student gets real attention. Call or email us with the course and your child’s name to book.
-            </p>
-          </div>
-          <div className="flex flex-col gap-2 mt-6 md:mt-0 shrink-0 text-sm md:text-base">
-            <a href={`tel:${business.phoneE164}`} className="font-semibold hover:underline">{business.phone}</a>
-            <a href={`mailto:${business.email}`} className="text-[#DCE5FF]/85 hover:text-white break-all">{business.email}</a>
-            <Link href="/contact" className="text-[#DCE5FF]/85 hover:text-white">Visit us in {business.suburb} →</Link>
-          </div>
-        </div>
       </div>
     </section>
   )
