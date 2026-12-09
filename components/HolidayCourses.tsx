@@ -6,11 +6,11 @@ import {
 } from '@/lib/holiday'
 
 // The courses of the Summer Holiday Intensive Program page, as the directors
-// switch them on in the portal (Monitoring › Website): each period's discounts
-// (set for the whole period, on its portal page), then a card per course with
+// switch them on in the portal (Monitoring › Website): a card per course with
 // the essentials (dates, time, length, price, overview and topics), opening the
 // course's own page (app/courses/summer-holiday-intensive/[course]) with every
-// lesson, the discounts and the Enrol button. With none switched on, the page
+// lesson, the period's discounts and the Enrol button. Discounts are shown only
+// on each course's page, not on this listing. With none switched on, the page
 // says they are coming soon.
 
 const SUBJECT_TONE: Record<string, { bg: string; fg: string }> = {
@@ -137,19 +137,6 @@ export default function HolidayCourses({ periods }: { periods: HolidayPeriod[] }
               </h2>
               {rangeLabel(period.start, period.end) && (
                 <p className="text-sm md:text-base text-[#364466]/80 mt-2">{rangeLabel(period.start, period.end)}</p>
-              )}
-              {period.discounts.length > 0 && (
-                <div className="mt-6">
-                  <p className="text-[10px] tracking-[0.18em] uppercase font-semibold text-[#325099]/70 mb-3">Discounts on every course</p>
-                  <ul className="flex flex-wrap gap-3">
-                    {period.discounts.map((d) => (
-                      <li key={`${d.name}|${d.detail}`} className="rounded-2xl border border-[#F5D58A] bg-[#FFFBEB] px-4 py-3 sm:max-w-sm">
-                        {d.name && <p className="text-sm font-semibold text-[#7C4A03]">{d.name}</p>}
-                        {d.detail && <p className="text-sm text-[#92400E]/90 leading-snug">{d.detail}</p>}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
               )}
             </div>
             <ul className="grid gap-6 lg:grid-cols-2">
