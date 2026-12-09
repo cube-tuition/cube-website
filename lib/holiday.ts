@@ -24,6 +24,8 @@ export type HolidayCourse = {
   /** Whole-course fee in AUD, or null when none is set. */
   price: number | null
   /** A sentence or two the directors wrote for families, or "". */
+  /** The course's own title ("Algebra Head Start"), or "": shown as the headline, the name beneath. */
+  title: string
   summary: string
   /** What the course covers, one topic each. Empty until written. */
   topics: string[]
@@ -67,6 +69,7 @@ function readCourse(v: unknown): HolidayCourse | null {
     sessions: num(c.sessions) ?? 0,
     hours: num(c.hours),
     price: num(c.price),
+    title: str(c.title).trim(),
     summary: str(c.summary).trim(),
     topics: strings(c.topics),
     lessons: Array.isArray(c.lessons) ? c.lessons.map(readLesson) : [],
@@ -198,5 +201,6 @@ export function perHourLabel(c: HolidayCourse): string {
   return `$${each.toLocaleString('en-AU', { minimumFractionDigits: each % 1 ? 2 : 0, maximumFractionDigits: 2 })} an hour`
 }
 
-/** "$480", or "" when no fee is set. */
-export const priceLabel = (c: HolidayCourse) => (c.price != null ? `$${c.price.toLocaleString('en-AU', { maximumFractionDigits: 2 })}` : '')
+/** "$480", "FREE" for a $0 course, or "" when no fee is set. */
+export const priceLabel = (c: HolidayCourse) => (c.price == null ? '' : c.price === 0 ? 'FREE'
+  : `$${c.price.toLocaleString('en-AU', { maximumFractionDigits: 2 })}`)

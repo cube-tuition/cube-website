@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!found) return { title: 'Holiday course' }
   const { course } = found
   return {
-    title: `${course.name} in ${business.suburb}`,
+    title: course.title ? `${course.title}: ${course.name} in ${business.suburb}` : `${course.name} in ${business.suburb}`,
     description: course.summary || `${course.name}: a holiday course at ${business.name} in ${business.suburb}, with dates, times, each lesson and the fee.`,
     alternates: { canonical: coursePath(course) },
   }
@@ -100,8 +100,9 @@ export default async function HolidayCoursePage({ params }: Props) {
               <span className="text-[10px] tracking-[0.18em] uppercase font-semibold px-3 py-1 rounded-full bg-white/70 text-[#325099]">{period.name}</span>
             </div>
             <h1 className="text-3xl md:text-5xl font-semibold tracking-tight text-[#2A2035] leading-tight" style={{ fontFamily: 'var(--font-outfit)' }}>
-              {course.name}
+              {course.title || course.name}
             </h1>
+            {course.title && <p className="text-base md:text-xl font-medium text-[#325099] mt-2">{course.name}</p>}
             {course.summary && <p className="text-base md:text-lg text-[#364466] leading-relaxed mt-4">{course.summary}</p>}
           </div>
         </div>
@@ -184,7 +185,7 @@ export default async function HolidayCoursePage({ params }: Props) {
               {price ? (
                 <>
                   <span className="text-4xl font-bold tabular-nums text-[#062E63]" style={{ fontFamily: 'var(--font-outfit)' }}>{price}</span>
-                  <span className="text-sm text-[#364466]/80">for the whole course</span>
+                  {course.price !== 0 && <span className="text-sm text-[#364466]/80">for the whole course</span>}
                   {each && <span className="basis-full text-xs text-[#364466]/60">{each}</span>}
                 </>
               ) : (

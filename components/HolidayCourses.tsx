@@ -51,8 +51,9 @@ function CourseCard({ course }: { course: HolidayCourse }) {
         </span>
       )}
       <h3 className="text-xl md:text-2xl font-semibold text-[#2A2035] leading-snug group-hover:text-[#062E63]" style={{ fontFamily: 'var(--font-outfit)' }}>
-        {course.name}
+        {course.title || course.name}
       </h3>
+      {course.title && <p className="text-sm font-medium text-[#325099] mt-1">{course.name}</p>}
       {course.summary && <p className="text-sm md:text-base text-[#364466] leading-relaxed mt-3">{course.summary}</p>}
 
       {cover.length > 0 && (
@@ -93,7 +94,7 @@ function CourseCard({ course }: { course: HolidayCourse }) {
           {price ? (
             <>
               <span className="text-3xl font-bold tabular-nums text-[#062E63]" style={{ fontFamily: 'var(--font-outfit)' }}>{price}</span>
-              <span className="text-sm text-[#364466]/80">for the whole course</span>
+              {course.price !== 0 && <span className="text-sm text-[#364466]/80">for the whole course</span>}
               {each && <span className="text-xs text-[#364466]/60 ml-auto">{each}</span>}
             </>
           ) : (
