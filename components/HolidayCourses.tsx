@@ -36,8 +36,6 @@ function CourseCard({ course }: { course: HolidayCourse }) {
   const tone = toneFor(course.subject)
   const time = timeLabel(course), length = lengthLabel(course), price = priceLabel(course), each = perHourLabel(course)
   const days = dayLabels(course.dates)
-  // What it covers: the topics if any were written, else the lesson titles.
-  const cover = course.topics.length ? course.topics : course.lessons.map((l) => l.title).filter(Boolean)
   return (
     <li className="flex">
       <Link href={coursePath(course)}
@@ -54,21 +52,6 @@ function CourseCard({ course }: { course: HolidayCourse }) {
         {course.name}
       </h3>
       {course.summary && <p className="text-sm md:text-base text-[#364466] leading-relaxed mt-3">{course.summary}</p>}
-
-      {cover.length > 0 && (
-        <div className="mt-6">
-          <p className="text-[10px] tracking-[0.18em] uppercase font-semibold text-[#325099]/70 mb-3">What we’ll cover</p>
-          <ul className="space-y-2">
-            {cover.slice(0, 5).map((t, i) => (
-              <li key={i} className="flex gap-2.5 text-sm text-[#2A2035] leading-snug">
-                <span className="text-[#325099] mt-px" aria-hidden>✓</span>
-                <span>{t}</span>
-              </li>
-            ))}
-            {cover.length > 5 && <li className="text-sm text-[#364466]/70 pl-6">and {cover.length - 5} more</li>}
-          </ul>
-        </div>
-      )}
 
       <dl className="grid grid-cols-2 gap-x-6 gap-y-4 mt-6 pt-6 border-t border-[#DEE7FF]">
         <Detail label="Dates">{datesLabel(course.dates)}</Detail>
