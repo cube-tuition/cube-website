@@ -191,9 +191,9 @@ export function lengthLabel(c: HolidayCourse): string {
 /** Each day the course runs: ["Mon 18 Jan", "Tue 19 Jan", …]. */
 export const dayLabels = (dates: string[]) => dates.map(dayLabel)
 
-/** "$36 an hour", or "" when there is no fee or the hours are not known. */
+/** "$36 an hour", or "" when there is no fee, a free ($0) course, or the hours are not known. */
 export function perHourLabel(c: HolidayCourse): string {
-  if (c.price == null || !c.hours) return ''
+  if (!c.price || !c.hours) return ''
   const each = Math.round((c.price / c.hours) * 100) / 100
   return `$${each.toLocaleString('en-AU', { minimumFractionDigits: each % 1 ? 2 : 0, maximumFractionDigits: 2 })} an hour`
 }
