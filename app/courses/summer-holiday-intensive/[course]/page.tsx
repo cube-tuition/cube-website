@@ -5,7 +5,7 @@ import JsonLd from '@/components/JsonLd'
 import { Detail, toneFor } from '@/components/HolidayCourses'
 import {
   HOLIDAY_PATH, coursePath, courseIdFrom, dayLabels, datesLabel, enrolUrl, fetchHolidayCourse, lengthLabel,
-  perSessionLabel, priceLabel, timeLabel,
+  perHourLabel, priceLabel, timeLabel,
 } from '@/lib/holiday'
 import { SITE_URL, business } from '@/lib/site'
 import { ORGANIZATION_ID } from '@/lib/structured-data'
@@ -14,7 +14,7 @@ import { ORGANIZATION_ID } from '@/lib/structured-data'
 // Intensive Program page: everything the directors wrote for it in the portal
 // (the holiday course's page there, in set fields), laid out the same way for
 // every course: overview, what it covers, each lesson against its date, the
-// discount options, and the Enrol button to the portal's enrolment form.
+// holiday period's discount options, and the Enrol button to the portal's enrolment form.
 // A course that is switched off is not found. Re-read every five minutes.
 
 export const revalidate = 300
@@ -49,7 +49,7 @@ export default async function HolidayCoursePage({ params }: Props) {
   if (slug !== coursePath(course).split('/').pop()) permanentRedirect(coursePath(course))   // a renamed course keeps one address
 
   const tone = toneFor(course.subject)
-  const time = timeLabel(course), length = lengthLabel(course), price = priceLabel(course), each = perSessionLabel(course)
+  const time = timeLabel(course), length = lengthLabel(course), price = priceLabel(course), each = perHourLabel(course)
   const days = dayLabels(course.dates)
   const written = course.lessons.some((l) => l.title || l.points.length)
   const enrol = enrolUrl(course.id)
@@ -107,7 +107,7 @@ export default async function HolidayCoursePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="px-6 py-12 md:py-16">
+      <section className="px-6 pt-12 pb-16 md:pt-16 md:pb-24">
         <div className="max-w-6xl mx-auto grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-14">
           <div className="space-y-12 min-w-0">
             {course.topics.length > 0 && (
@@ -164,18 +164,17 @@ export default async function HolidayCoursePage({ params }: Props) {
               </div>
             )}
 
-            {course.discounts.length > 0 && (
+            {period.discounts.length > 0 && (
               <div>
-                <Label>Discounts</Label>
+                <Label>Discounts · {period.name}</Label>
                 <ul className="grid gap-3 sm:grid-cols-2">
-                  {course.discounts.map((d) => (
+                  {period.discounts.map((d) => (
                     <li key={`${d.name}|${d.detail}`} className="rounded-2xl border border-[#F5D58A] bg-[#FFFBEB] px-5 py-4">
                       {d.name && <p className="text-sm md:text-base font-semibold text-[#7C4A03]">{d.name}</p>}
                       {d.detail && <p className="text-sm text-[#92400E]/90 mt-0.5 leading-snug">{d.detail}</p>}
                     </li>
                   ))}
                 </ul>
-                <p className="text-xs text-[#364466]/70 mt-3">Discounts are applied when we confirm your place: mention any that apply in the enrolment form’s notes.</p>
               </div>
             )}
           </div>
@@ -202,24 +201,11 @@ export default async function HolidayCoursePage({ params }: Props) {
               className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[#062E63] px-7 py-3.5 text-sm md:text-base font-semibold text-white transition hover:bg-[#325099]">
               Enrol now <span aria-hidden>→</span>
             </a>
-            <p className="text-xs text-[#364466]/60 mt-3 text-center">Places are limited. We confirm every place before sending an invoice.</p>
+            <p className="text-xs text-[#364466]/60 mt-3 text-center">Places are limited.</p>
           </aside>
         </div>
       </section>
 
-      <section className="px-6 pb-16 md:pb-24">
-        <div className="max-w-6xl mx-auto rounded-3xl bg-[#062E63] text-white px-6 py-10 md:px-12 md:py-12 md:flex md:items-center md:justify-between gap-8">
-          <div className="max-w-xl">
-            <h2 className="text-2xl md:text-3xl font-semibold mb-2" style={{ fontFamily: 'var(--font-outfit)' }}>Ready to enrol?</h2>
-            <p className="text-sm md:text-base text-[#DCE5FF]/85 leading-relaxed">
-              Send us the enrolment form and we’ll be in touch to confirm the place and send the invoice.
-            </p>
-          </div>
-          <a href={enrol} className="mt-6 md:mt-0 inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm md:text-base font-semibold text-[#062E63] transition hover:bg-[#DCE5FF]">
-            Enrol now <span aria-hidden>→</span>
-          </a>
-        </div>
-      </section>
     </main>
   )
 }

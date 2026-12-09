@@ -3,7 +3,7 @@
 // are switched on, for holiday periods that have not finished, with what the
 // directors wrote about each. They are listed on /courses/summer-holiday-intensive,
 // each card opening the course's own page there (/courses/summer-holiday-intensive/<id>-<name>)
-// with every lesson, the discounts and an Enrol button to the portal's form.
+// with every lesson, the period's discounts and an Enrol button to the portal's form.
 // With none on, the page says the courses are coming soon.
 
 export type HolidayCourse = {
@@ -29,8 +29,6 @@ export type HolidayCourse = {
   topics: string[]
   /** Each lesson, by number: lessons[0] goes with dates[0]. A lesson may be blank. */
   lessons: HolidayLesson[]
-  /** Discount options the directors offer for this course. */
-  discounts: HolidayDiscount[]
 }
 
 export type HolidayLesson = { title: string; points: string[] }
@@ -42,6 +40,8 @@ export type HolidayPeriod = {
   name: string
   start: string
   end: string
+  /** Discount options for every course of the period (the directors apply them on confirming). */
+  discounts: HolidayDiscount[]
   courses: HolidayCourse[]
 }
 
@@ -70,9 +70,6 @@ function readCourse(v: unknown): HolidayCourse | null {
     summary: str(c.summary).trim(),
     topics: strings(c.topics),
     lessons: Array.isArray(c.lessons) ? c.lessons.map(readLesson) : [],
-    discounts: Array.isArray(c.discounts)
-      ? c.discounts.map(readDiscount).filter((d): d is HolidayDiscount => d !== null)
-      : [],
   }
 }
 
@@ -99,6 +96,7 @@ function readPeriod(v: unknown): HolidayPeriod | null {
   return {
     id: str(p.id), name: str(p.name).trim() || 'Holiday courses',
     start: ISO.test(str(p.start)) ? str(p.start) : '', end: ISO.test(str(p.end)) ? str(p.end) : '',
+    discounts: Array.isArray(p.discounts) ? p.discounts.map(readDiscount).filter((d): d is HolidayDiscount => d !== null) : [],
     courses,
   }
 }
@@ -193,11 +191,11 @@ export function lengthLabel(c: HolidayCourse): string {
 /** Each day the course runs: ["Mon 18 Jan", "Tue 19 Jan", …]. */
 export const dayLabels = (dates: string[]) => dates.map(dayLabel)
 
-/** "$80 a session", or "" when there is no fee or no sessions. */
-export function perSessionLabel(c: HolidayCourse): string {
-  if (c.price == null || !c.sessions) return ''
-  const each = Math.round((c.price / c.sessions) * 100) / 100
-  return `$${each.toLocaleString('en-AU', { minimumFractionDigits: each % 1 ? 2 : 0, maximumFractionDigits: 2 })} a session`
+/** "$36 an hour", or "" when there is no fee or the hours are not known. */
+export function perHourLabel(c: HolidayCourse): string {
+  if (c.price == null || !c.hours) return ''
+  const each = Math.round((c.price / c.hours) * 100) / 100
+  return `$${each.toLocaleString('en-AU', { minimumFractionDigits: each % 1 ? 2 : 0, maximumFractionDigits: 2 })} an hour`
 }
 
 /** "$480", or "" when no fee is set. */
