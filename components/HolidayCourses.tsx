@@ -51,9 +51,8 @@ function CourseCard({ course }: { course: HolidayCourse }) {
         </span>
       )}
       <h3 className="text-xl md:text-2xl font-semibold text-[#2A2035] leading-snug group-hover:text-[#062E63]" style={{ fontFamily: 'var(--font-outfit)' }}>
-        {course.title || course.name}
+        {course.name}
       </h3>
-      {course.title && <p className="text-sm font-medium text-[#325099] mt-1">{course.name}</p>}
       {course.summary && <p className="text-sm md:text-base text-[#364466] leading-relaxed mt-3">{course.summary}</p>}
 
       {cover.length > 0 && (

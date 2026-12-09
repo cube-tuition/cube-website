@@ -24,8 +24,6 @@ export type HolidayCourse = {
   /** Whole-course fee in AUD, or null when none is set. */
   price: number | null
   /** A sentence or two the directors wrote for families, or "". */
-  /** The course's own title ("Algebra Head Start"), or "": shown as the headline, the name beneath. */
-  title: string
   summary: string
   /** What the course covers, one topic each. Empty until written. */
   topics: string[]
@@ -69,7 +67,6 @@ function readCourse(v: unknown): HolidayCourse | null {
     sessions: num(c.sessions) ?? 0,
     hours: num(c.hours),
     price: num(c.price),
-    title: str(c.title).trim(),
     summary: str(c.summary).trim(),
     topics: strings(c.topics),
     lessons: Array.isArray(c.lessons) ? c.lessons.map(readLesson) : [],
