@@ -17,7 +17,7 @@ const nextConfig: NextConfig = {
       // ── Wix "copy-of-..." aliases ───────────────────────────────────────
       // The old navbar pointed Year 4/5/6 at copy-of pages.
       { source: '/copy-of-year-7',  destination: '/',                permanent: true }, // was Year 4 — removed
-      { source: '/copy-of-year-4',  destination: '/courses/year-5',  permanent: true },
+      { source: '/copy-of-year-4',  destination: '/',                permanent: true }, // was Year 5 — removed
       { source: '/copy-of-year-5',  destination: '/courses/year-6',  permanent: true },
       // Defensive: a few other plausible copy-of-* slugs Google may have indexed
       { source: '/copy-of-year-8',  destination: '/courses/year-8',  permanent: true },
@@ -26,8 +26,11 @@ const nextConfig: NextConfig = {
       { source: '/copy-of-year-11', destination: '/courses/year-11', permanent: true },
       { source: '/copy-of-year-12', destination: '/courses/year-12', permanent: true },
 
-      // Year 4 doesn't exist anymore — send to home
+      // Year 4 and Year 5 aren't offered anymore — send to home, including the
+      // Year 5 course page that Google may still have indexed.
       { source: '/year-4', destination: '/', permanent: true },
+      { source: '/year-5', destination: '/', permanent: true },
+      { source: '/courses/year-5', destination: '/', permanent: true },
 
       // ── Contact ────────────────────────────────────────────────────────
       { source: '/contact-10', destination: '/contact', permanent: true },

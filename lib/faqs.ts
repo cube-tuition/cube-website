@@ -27,7 +27,7 @@ export const faqs: Faq[] = [
   },
   {
     q: 'How long is each lesson, and how many weeks are in a term?',
-    a: 'Each term runs for 10 weeks, with one lesson per subject each week. Lessons are 1.5 hours for Years 5–10 and 2 hours for Year 11. In Year 12, Maths Standard and Advanced lessons are 2 hours, and Maths Extension 1, Extension 2 and Chemistry lessons are 2.5 hours.',
+    a: 'Each term runs for 10 weeks, with one lesson per subject each week. Lessons are 1.5 hours for Years 6–10 and 2 hours for Year 11. In Year 12, Maths Standard and Advanced lessons are 2 hours, and Maths Extension 1, Extension 2 and Chemistry lessons are 2.5 hours.',
   },
   {
     q: 'What is included in the fee?',

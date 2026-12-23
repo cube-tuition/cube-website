@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 
-const years = ['5', '6', '7', '8', '9', '10', '11', '12']
+const years = ['6', '7', '8', '9', '10', '11', '12']
 const HOLIDAY = { href: '/courses/summer-holiday-intensive', label: 'Summer Holiday Intensive Program' }
 
 export default function Navbar() {

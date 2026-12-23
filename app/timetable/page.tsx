@@ -4,7 +4,7 @@ import { fetchTimetable } from '@/lib/timetable'
 export const metadata = {
   title: 'Class Timetable — Chatswood Tutoring',
   description:
-    'CUBE Tuition timetable. Browse every Maths, English and Science class for Years 5–12 — filter by year, subject or day, and tap any class to book a free trial.',
+    'CUBE Tuition timetable. Browse every Maths, English and Science class for Years 6–12 — filter by year, subject or day, and tap any class to book a free trial.',
   alternates: { canonical: '/timetable' },
 }
 
@@ -31,7 +31,7 @@ export default async function TimetablePage() {
             Timetable
           </h1>
           <p className="text-base md:text-lg text-[#2A2035]/70 max-w-2xl leading-relaxed">
-            All Years 5–12 classes for {term.name} {term.year}. Filter by subject or
+            All Years 6–12 classes for {term.name} {term.year}. Filter by subject or
             year, then tap a class for details and enrolment.
           </p>
         </div>

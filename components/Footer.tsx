@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { business } from '@/lib/site'
 
-const years = ['5', '6', '7', '8', '9', '10', '11', '12']
+const years = ['6', '7', '8', '9', '10', '11', '12']
 
 export default function Footer() {
   return (
@@ -21,7 +21,7 @@ export default function Footer() {
               CUBE Tuition
             </Link>
             <p className="mt-3 text-sm text-[#DCE5FF]/60 leading-relaxed max-w-xs">
-              Small-group tutoring for Years 5 – 12 in Chatswood, Sydney.
+              Small-group tutoring for Years 6 – 12 in Chatswood, Sydney.
             </p>
           </div>
 

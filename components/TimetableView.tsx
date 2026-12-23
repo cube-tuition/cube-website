@@ -127,7 +127,7 @@ const subjectOptions: Array<{ value: 'all' | Subject; label: string }> = [
 
 const yearOptions: Array<{ value: 'all' | number; label: string }> = [
   { value: 'all', label: 'All years' },
-  ...[5, 6, 7, 8, 9, 10, 11, 12].map((y) => ({ value: y, label: `Year ${y}` })),
+  ...[6, 7, 8, 9, 10, 11, 12].map((y) => ({ value: y, label: `Year ${y}` })),
 ]
 
 type ViewMode = 'grid' | 'list'

@@ -8,7 +8,7 @@ import { SITE_URL, business } from '@/lib/site'
 import { organizationSchema } from '@/lib/structured-data'
 
 const DESCRIPTION =
-  'Small-group Maths, English and Science tutoring for Years 5–12 in Chatswood. Classes capped at 7, custom workbooks, progress tracking and free exam help drop-ins included.'
+  'Small-group Maths, English and Science tutoring for Years 6–12 in Chatswood. Classes capped at 7, custom workbooks, progress tracking and free exam help drop-ins included.'
 
 export const metadata: Metadata = {
   // Lets every page below declare its canonical and social URLs as a path.
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
         url: '/og-cube-tuition.png',
         width: 1200,
         height: 630,
-        alt: 'CUBE Tuition — small-group Maths, English and Science tutoring for Years 5–12 in Chatswood.',
+        alt: 'CUBE Tuition — small-group Maths, English and Science tutoring for Years 6–12 in Chatswood.',
       },
     ],
   },

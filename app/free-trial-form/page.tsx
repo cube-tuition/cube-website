@@ -4,10 +4,9 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { trackStep } from '@/lib/track'
 
-const YEARS = ['Year 5', 'Year 6', 'Year 7', 'Year 8', 'Year 9', 'Year 10', 'Year 11', 'Year 12']
+const YEARS = ['Year 6', 'Year 7', 'Year 8', 'Year 9', 'Year 10', 'Year 11', 'Year 12']
 
 const SUBJECTS: Record<string, string[]> = {
-  'Year 5':  ['English', 'Maths'],
   'Year 6':  ['English', 'Maths'],
   'Year 7':  ['English', 'Maths', 'Science'],
   'Year 8':  ['English', 'Maths', 'Science'],

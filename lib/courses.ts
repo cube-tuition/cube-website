@@ -53,20 +53,6 @@ const chemistryIncluded = [
 // ── Course data ─────────────────────────────────────────────────────────────
 
 export const courseData: Record<string, YearData> = {
-  'year-5': {
-    title: 'Year 5 Courses',
-    heading: 'Year 5 Maths & English Tutoring in Chatswood',
-    intro:
-      'Small-group Year 5 tutoring that builds secure foundations in Maths and English. Classes are capped at 7 students, so the tutor knows where each child is up to every week.',
-    covers: [
-      { subject: 'Maths', topics: ['Order of operations', 'Rates', 'Time', 'Length & perimeter', 'Area', 'Mass & volume', 'Chance'] },
-      { subject: 'English', topics: ['Reading comprehension', 'Vocabulary', 'Spelling', 'Grammar', 'Narrative writing', 'Persuasive writing'] },
-    ],
-    subjects: [
-      { name: 'English', price: 600, hoursPerLesson: 1.5, weeks: 10, included: englishIncluded },
-      { name: 'Maths',   price: 600, hoursPerLesson: 1.5, weeks: 10, included: mathsIncluded },
-    ],
-  },
   'year-6': {
     title: 'Year 6 Courses',
     heading: 'Year 6 Maths & English Tutoring in Chatswood',

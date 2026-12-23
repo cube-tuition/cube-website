@@ -72,7 +72,6 @@ const t = (h: number, m: number) => h * 60 + m
 
 export const classes: ClassEntry[] = [
   // ── Mathematics ──────────────────────────────────────────────────────────
-  { id: 'c-661', subject: 'Maths', subjectLabel: 'Maths', yearLevel: 5, title: 'Year 5 Maths', day: 'Sat', startMin: t(13, 0), endMin: t(14, 30), timeLabel: '1:00pm – 2:30pm', price: 600 },
   { id: 'c-665', subject: 'Maths', subjectLabel: 'Maths', yearLevel: 6, title: 'Year 6 Maths', day: 'Sat', startMin: t(13, 0), endMin: t(14, 30), timeLabel: '1:00pm – 2:30pm', price: 600 },
   { id: 'c-674', subject: 'Maths', subjectLabel: 'Maths', yearLevel: 8, title: 'Year 8 Maths', day: 'Thu', startMin: t(16, 30), endMin: t(18, 0), timeLabel: '4:30pm – 6:00pm', price: 600 },
   { id: 'c-678', subject: 'Maths', subjectLabel: 'Maths', yearLevel: 9, title: 'Year 9 Maths', day: 'Mon', startMin: t(16, 30), endMin: t(18, 0), timeLabel: '4:30pm – 6:00pm', price: 650 },
@@ -80,7 +79,6 @@ export const classes: ClassEntry[] = [
   { id: 'c-655', subject: 'Maths', subjectLabel: 'Maths', yearLevel: 12, title: 'Year 12 Adv Maths', level: 'Advanced', day: 'Tue', startMin: t(18, 0), endMin: t(20, 0), timeLabel: '6:00pm – 8:00pm', price: 900 },
 
   // ── English ──────────────────────────────────────────────────────────────
-  { id: 'c-660', subject: 'English', subjectLabel: 'English', yearLevel: 5, title: 'Year 5 English', day: 'Sat', startMin: t(15, 0), endMin: t(16, 30), timeLabel: '3:00pm – 4:30pm', price: 600 },
   { id: 'c-662', subject: 'English', subjectLabel: 'English', yearLevel: 6, title: 'Year 6 English', day: 'Sat', startMin: t(12, 30), endMin: t(14, 0), timeLabel: '12:30pm – 2:00pm', price: 600 },
   { id: 'c-663', subject: 'English', subjectLabel: 'English', yearLevel: 6, title: 'Year 6 English', day: 'Sat', startMin: t(15, 0), endMin: t(16, 30), timeLabel: '3:00pm – 4:30pm', price: 600 },
   { id: 'c-664', subject: 'English', subjectLabel: 'English', yearLevel: 6, title: 'Year 6 English', day: 'Wed', startMin: t(16, 0), endMin: t(17, 30), timeLabel: '4:00pm – 5:30pm', price: 600 },
@@ -271,6 +269,8 @@ export async function fetchTimetable(): Promise<TimetableData> {
     const entries = byTerm.get(chosen.term_id)!
       .map(rowToEntry)
       .filter((e): e is ClassEntry => e !== null)
+      // Year 5 is no longer offered on the website, whatever the portal holds.
+      .filter((e) => e.yearLevel !== 5)
       .sort((a, b) => a.yearLevel - b.yearLevel || a.startMin - b.startMin)
     if (entries.length === 0) return FALLBACK
 

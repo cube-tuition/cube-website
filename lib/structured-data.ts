@@ -19,7 +19,7 @@ export const organizationSchema = {
   logo: `${SITE_URL}/Logo.svg`,
   image: `${SITE_URL}/og-cube-tuition.png`,
   description:
-    'Small-group Maths, English and Science tutoring for Years 5–12 in Chatswood, Sydney. Classes are capped at 7 students and include custom workbooks, weekly quizzes, term exams and progress tracking.',
+    'Small-group Maths, English and Science tutoring for Years 6–12 in Chatswood, Sydney. Classes are capped at 7 students and include custom workbooks, weekly quizzes, term exams and progress tracking.',
   telephone: business.phoneE164,
   email: business.email,
   priceRange: '$$',
