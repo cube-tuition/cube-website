@@ -71,6 +71,7 @@ const HOW_HEARD_OPTIONS = [
   'Referral (friend / family)',
   'Google Search',
   'Google Maps',
+  'AI search (e.g. ChatGPT)',
   'Social media',
   'School word of mouth',
   'Flyer / local advertising',
